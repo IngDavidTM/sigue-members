@@ -6,6 +6,7 @@ import { requireUser } from "@/lib/auth/authorization";
 import { memberCopy } from "@/lib/members/copy";
 import { organizationCopy } from "@/lib/members/organization-copy";
 import { getMemberLocale } from "@/lib/members/locale";
+import { workspaceCopy } from "@/lib/members/workspace-copy";
 import { logout } from "@/services/auth/logout";
 
 import { setMemberLocale } from "./actions";
@@ -20,9 +21,13 @@ export const metadata: Metadata = {
 export default async function MemberLayout({ children }: { children: React.ReactNode }) {
   const [profile, locale] = await Promise.all([requireUser(), getMemberLocale()]);
   const copy = memberCopy(locale);
+  const workspace = workspaceCopy(locale);
   const items = [
     { href: "/dashboard", label: copy.nav.overview, icon: "overview" as const, exact: true },
     { href: "/dashboard/organizacion", label: organizationCopy(locale).navLabel, icon: "organization" as const },
+    { href: "/dashboard/proyectos", label: workspace.nav.projects, icon: "projects" as const },
+    { href: "/dashboard/finanzas", label: workspace.nav.finances, icon: "finances" as const },
+    { href: "/dashboard/diagnostico", label: workspace.nav.diagnostic, icon: "diagnostic" as const },
     { href: "/dashboard/webinars", label: copy.nav.webinars, icon: "webinars" as const },
     { href: `/${locale}/blog`, label: copy.nav.blog, icon: "blog" as const, external: true },
     { href: `/${locale}/eventos`, label: copy.nav.events, icon: "events" as const, external: true },

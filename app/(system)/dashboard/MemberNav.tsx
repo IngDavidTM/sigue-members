@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Building2, CalendarDays, LayoutDashboard, PlayCircle, Settings, Users } from "lucide-react";
+import { BookOpen, Building2, CalendarDays, FolderKanban, LayoutDashboard, PlayCircle, Radar, Settings, Users, Wallet } from "lucide-react";
 
 import styles from "./members.module.css";
 
-type Item = { href: string; label: string; icon: "overview" | "organization" | "webinars" | "blog" | "events" | "membership" | "admin"; exact?: boolean; external?: boolean };
+type Item = { href: string; label: string; icon: "overview" | "organization" | "projects" | "finances" | "diagnostic" | "webinars" | "blog" | "events" | "membership" | "admin"; exact?: boolean; external?: boolean };
 
-const icons = { overview: LayoutDashboard, organization: Building2, webinars: PlayCircle, blog: BookOpen, events: CalendarDays, membership: Users, admin: Settings };
+const icons = { overview: LayoutDashboard, organization: Building2, projects: FolderKanban, finances: Wallet, diagnostic: Radar, webinars: PlayCircle, blog: BookOpen, events: CalendarDays, membership: Users, admin: Settings };
 
 export function MemberNav({ items, label }: { items: Item[]; label: string }) {
   const pathname = usePathname();
