@@ -518,10 +518,7 @@
 .dangerZone p { margin: 0; }
 
 .indicatorGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 12px; }
-.indicatorCard { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-top: 4px solid #b8a9c0; border-radius: 14px; background: #fff; }
-.indicatorCard[data-level="good"] { border-top-color: #2f8a4f; }
-.indicatorCard[data-level="watch"] { border-top-color: #c98a12; }
-.indicatorCard[data-level="alert"] { border-top-color: #c8264f; }
+.indicatorCard { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .indicatorCard h3 { margin: 0; font-size: 0.95rem; }
 .indicatorCard p { margin: 0; }
 .indicatorCard .bigNumber small { font-size: 0.95rem; font-weight: 700; }
