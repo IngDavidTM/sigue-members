@@ -167,3 +167,9 @@ La fase 1 da valor inmediato (cumple lo que el menú ya promete y convierte los 
 
 - **Fase 1** (webinars + base del panel): en producción desde el 25-nov (#47, #49). Cualquier cuenta registrada ve las grabaciones.
 - **Fase 2** (organización, onboarding, equipo y aprobación): implementada. Membresía gratuita con aprobación del admin; el pago se puede conectar después al estado de la organización.
+- **Fase 2**: en producción desde el 29-nov (#50, #52).
+- **Fases 3 y 4** (proyectos, finanzas, indicadores, diagnóstico SIGUE y análisis agregado): implementadas. Decisiones tomadas por defecto:
+  - Finanzas: resumen anual **y** registro de gastos desde el inicio; sin importación CSV todavía.
+  - Diagnóstico: propuesta propia de 20 preguntas (4 por eje) basada en los textos del sitio sobre cada eje y en evaluaciones de capacidad habituales del sector. Falta que la valide el equipo de SIGUE.
+  - Recomendaciones: los dos ejes con puntaje más bajo (menos de 3,5) llevan al programa SIGUE que corresponde y a los webinars de ese eje; se suman alertas de reservas, dependencia de ingresos y gasto en programas.
+  - Pendiente de la fase 4 original: marcar «certificada» queda para la fase 5 junto con la Certificación SIGUE.

@@ -59,7 +59,10 @@ export function MemberForm({ action, children, submitLabel, pendingLabel, second
       if (target instanceof HTMLInputElement && target.type === "checkbox" && container?.tagName === "LABEL") container.after(message);
       else container?.append(message);
       target.setAttribute("aria-describedby", message.id);
-      first ??= target;
+      // A fieldset (radio or checkbox group) cannot take focus: use its first control.
+      first ??= target.matches("input, select, textarea")
+        ? target
+        : target.querySelector<HTMLElement>("input:not([hidden]):not([type=hidden]), select, textarea") ?? target;
     }
     first?.focus();
   }, [state]);
