@@ -4,7 +4,12 @@ import { z } from "zod";
 
 import { addOrganizationNote, deleteOrganizationNote, reviewOrganization } from "@/app/(system)/admin/actions/organizations";
 import { ActionForm } from "@/app/(system)/admin/components/ActionForm";
-import { getAdminOrganization } from "@/lib/content/admin-queries";
+import { RadarChart } from "@/app/(system)/dashboard/charts";
+import { getAdminOrganization, getAdminOrganizationWork } from "@/lib/content/admin-queries";
+import { axisScores, LEVELS, scoreLevel } from "@/lib/members/diagnostic";
+import { financeIndicators, formatMoney, indicatorProgress, label, PROJECT_STATUSES, yearSpending } from "@/lib/members/finance";
+import { axisLabel } from "@/lib/members/recordings";
+import { workspaceCopy } from "@/lib/members/workspace-copy";
 import {
   BENEFICIARY_RANGES, BUDGET_RANGES, CAUSES, completeness, ENTITY_TYPES, INCOME_SOURCES,
   missingRequired, optionLabel, STAFF_RANGES, VOLUNTEER_RANGES,
@@ -22,7 +27,7 @@ const text = organizationCopy("es");
 export default async function AdminOrganizationPage({ params, searchParams }: Props) {
   const [{ id }, query] = await Promise.all([params, searchParams]);
   if (!z.uuid().safeParse(id).success) notFound();
-  const data = await getAdminOrganization(id);
+  const [data, work] = await Promise.all([getAdminOrganization(id), getAdminOrganizationWork(id)]);
   if (!data) notFound();
   const { organization: org, members, notes, invitations, reviewer } = data;
   const f = text.fields;
@@ -45,6 +50,21 @@ export default async function AdminOrganizationPage({ params, searchParams }: Pr
   }
   if (org.has_financial_statements === false) signals.push("No prepara estados financieros: punto a fortalecer antes de buscar financiamiento.");
   if (org.has_board === false) signals.push("Sin junta directiva: revisar gobernanza.");
+
+  // Phase 3–4 data: latest assessment and latest year with finances.
+  const ws = workspaceCopy("es");
+  const diagnostic = work?.diagnostics[0] ?? null;
+  const financeYear = work?.years[0] ?? null;
+  const spending = financeYear && work ? yearSpending(financeYear, work.expenses, financeYear.year) : null;
+  const indicators = financeYear && spending ? financeIndicators(financeYear, spending) : [];
+  const money = (value: number | null | undefined) => formatMoney(value, org.budget_currency, "es") ?? "—";
+  if (diagnostic) {
+    const weakest = axisScores(diagnostic).filter((item) => item.score !== null).sort((a, b) => a.score! - b.score!)[0];
+    if (weakest) signals.push(`Diagnóstico SIGUE ${diagnostic.overall?.toFixed(1) ?? "—"}/5. Eje más débil: ${axisLabel(weakest.axis, "es")} (${weakest.score!.toFixed(1)}).`);
+  }
+  for (const indicator of indicators.filter((item) => item.level === "alert")) {
+    signals.push(`${ws.finances.indicator[indicator.id].name} ${financeYear!.year}: ${indicator.value} ${ws.finances.indicator[indicator.id].unit} (alerta).`);
+  }
 
   const rows: Array<[string, string | null]> = [
     [f.legal_name, org.legal_name], [f.entity_type, optionLabel(ENTITY_TYPES, org.entity_type, "es")],
@@ -75,7 +95,7 @@ export default async function AdminOrganizationPage({ params, searchParams }: Pr
     {query.reviewed === "changes_requested" ? <p className={styles.saved}>Se pidió a la organización que haga cambios. Verá tu mensaje en su panel.</p> : null}
 
     <div className={styles.detailGrid}>
-      <div className={styles.fields}>
+      <div className={styles.mainColumn}>
         {signals.length ? <section className={styles.card}>
           <h2>Lectura rápida</h2>
           <ul>{signals.map((signal) => <li key={signal}>{signal}</li>)}</ul>
@@ -84,6 +104,43 @@ export default async function AdminOrganizationPage({ params, searchParams }: Pr
           <h2>Datos de la organización</h2>
           <dl className={styles.facts}>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value || "—"}</dd></div>)}</dl>
         </section>
+        {work ? <>
+          <section className={styles.card}>
+            <h2>Diagnóstico SIGUE</h2>
+            {diagnostic ? <>
+              <p>{new Intl.DateTimeFormat("es-CO", { dateStyle: "long" }).format(new Date(diagnostic.completed_at!))} · general {diagnostic.overall?.toFixed(1) ?? "—"}/5{work.diagnostics.length > 1 ? ` · ${work.diagnostics.length} diagnósticos` : ""}</p>
+              <RadarChart label={ws.diagnostic.radarLabel} points={axisScores(diagnostic).map((item) => ({ id: item.axis, label: axisLabel(item.axis, "es") ?? item.axis, score: item.score }))}
+                previous={work.diagnostics[1] ? axisScores(work.diagnostics[1]).map((item) => ({ id: item.axis, label: axisLabel(item.axis, "es") ?? item.axis, score: item.score })) : null}
+                legend={{ current: "Último", previous: "Anterior" }} />
+              <dl className={styles.facts}>{axisScores(diagnostic).map(({ axis, score }) => <div key={axis}><dt>{axisLabel(axis, "es")}</dt><dd>{score === null ? "—" : `${score.toFixed(1)} · ${LEVELS[scoreLevel(score)].es}`}</dd></div>)}</dl>
+            </> : <p>Aún no completó el diagnóstico.</p>}
+          </section>
+          <section className={styles.card}>
+            <h2>Finanzas {financeYear ? financeYear.year : ""}</h2>
+            {financeYear && spending ? <dl className={styles.facts}>
+              <div><dt>Presupuesto</dt><dd>{money(financeYear.budget_total)}</dd></div>
+              <div><dt>Gasto total ({spending.source === "summary" ? "resumen anual" : "registro de gastos"})</dt><dd>{money(spending.total)}</dd></div>
+              <div><dt>Reservas al cierre</dt><dd>{money(financeYear.reserves)}</dd></div>
+              {indicators.map((indicator) => <div key={indicator.id}><dt>{ws.finances.indicator[indicator.id].name}</dt><dd>{indicator.value} {ws.finances.indicator[indicator.id].unit} · {ws.finances.level[indicator.level]}</dd></div>)}
+            </dl> : <p>Sin resumen financiero anual.</p>}
+          </section>
+          <section className={styles.card}>
+            <h2>Proyectos ({work.projects.length})</h2>
+            {work.projects.length ? <div className={styles.tableWrap}><table className={styles.table}>
+              <thead><tr><th>Proyecto</th><th>Eje</th><th>Estado</th><th>Presupuesto</th><th>Indicador</th></tr></thead>
+              <tbody>{work.projects.map((project) => {
+                const progress = indicatorProgress(project);
+                return <tr key={project.id}>
+                  <td><strong>{project.name}</strong>{project.beneficiaries_actual !== null ? <small>{project.beneficiaries_actual} beneficiarios{project.beneficiaries_target !== null ? ` de ${project.beneficiaries_target}` : ""}</small> : null}</td>
+                  <td>{axisLabel(project.sigue_axis, "es") ?? "—"}</td>
+                  <td>{label(PROJECT_STATUSES, project.status, "es")}</td>
+                  <td>{money(project.budget)}</td>
+                  <td>{project.indicator_name ?? "—"}{progress !== null ? <small>{progress}% de la meta</small> : null}</td>
+                </tr>;
+              })}</tbody>
+            </table></div> : <p>Sin proyectos registrados.</p>}
+          </section>
+        </> : null}
         <section className={styles.card}>
           <h2>Personas</h2>
           <dl className={styles.facts}>
@@ -93,7 +150,7 @@ export default async function AdminOrganizationPage({ params, searchParams }: Pr
         </section>
       </div>
 
-      <aside className={styles.fields}>
+      <aside className={styles.sideColumn}>
         <section className={styles.card}>
           <h2>Revisión</h2>
           {org.reviewed_at ? <p>Última revisión: {date(org.reviewed_at)}{reviewer ? ` por ${reviewer.full_name || reviewer.email}` : ""}.</p> : null}
