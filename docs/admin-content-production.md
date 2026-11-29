@@ -62,6 +62,18 @@ Configurar `CRON_SECRET` y programar una petición `GET /api/cron/form-notificat
 - Una cuenta pertenece a una sola organización.
 - Prueba de permisos: `psql -v ON_ERROR_STOP=1 -f tests/member-organizations.sql` en una base de pruebas con las migraciones aplicadas.
 
+## Proyectos, finanzas y diagnóstico SIGUE
+
+- **Proyectos** (`/dashboard/proyectos`): nombre, eje SIGUE, estado (idea, activo, pausado, terminado), fechas, presupuesto, personas beneficiadas (meta y real) y un indicador principal con línea base, meta y valor actual.
+- **Finanzas** (`/dashboard/finanzas`): resumen por año (presupuesto, ingresos por fuente, gasto por categoría y reservas al cierre) y un registro sencillo de gastos (fecha, monto, categoría, proyecto). Los montos van en la moneda de trabajo de la organización y aceptan «12.500» o «12,500.50». No es contabilidad.
+- Indicadores automáticos: gasto en programas (alerta bajo 65 %), meses de reserva (alerta bajo 3), peso de la fuente principal de ingresos (alerta sobre 50 %) y ejecución del presupuesto. Si el año no tiene gasto por categoría en el resumen, se usa el registro de gastos.
+- Cada cambio en proyectos, resumen anual y gastos queda en un **historial** (quién, qué y cuándo) que ven la organización y los admins.
+- **Diagnóstico SIGUE** (`/dashboard/diagnostico`): 20 afirmaciones, 4 por eje, de 1 a 5. Se puede guardar a medias. La base de datos valida las respuestas y calcula el puntaje por eje; al terminar no se puede editar y se puede repetir más adelante para comparar. El resultado muestra el radar, el nivel por eje y 2–4 recomendaciones (programa SIGUE y webinars del eje más débil, más alertas financieras).
+- Las preguntas son una **propuesta (versión `v1`)** en `lib/members/diagnostic.ts`. Si el equipo de SIGUE cambia el sentido de una pregunta, hay que subir la versión.
+- Responsables y editores escriben; lectores y admins solo leen.
+- **Admin → Miembros → Ver análisis agregado** (`/admin/miembros/analisis`): promedio de la red por eje (y cuántas organizaciones en cada nivel), indicadores financieros agregados, proyectos por eje, y organizaciones por país, tamaño y tipo. La ficha de cada organización suma su diagnóstico, finanzas del último año y proyectos.
+- Prueba de permisos: `psql -v ON_ERROR_STOP=1 -f tests/member-projects-diagnostic.sql`.
+
 ## Verificación reproducible
 
 ```sh

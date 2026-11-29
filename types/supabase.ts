@@ -278,6 +278,86 @@ export type OrganizationNoteRow = {
   created_at: string;
 };
 
+export type ProjectStatus = 'idea' | 'active' | 'paused' | 'completed';
+export type ExpenseCategory = 'programs' | 'admin' | 'fundraising';
+
+export type OrganizationProjectRow = {
+  id: string;
+  organization_id: string;
+  name: string;
+  description: string | null;
+  sigue_axis: SigueAxis | null;
+  status: ProjectStatus;
+  start_date: string | null;
+  end_date: string | null;
+  budget: number | null;
+  beneficiaries_target: number | null;
+  beneficiaries_actual: number | null;
+  indicator_name: string | null;
+  indicator_unit: string | null;
+  indicator_baseline: number | null;
+  indicator_target: number | null;
+  indicator_current: number | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+export type OrganizationProjectFields = Omit<OrganizationProjectRow, 'id' | 'organization_id' | 'created_by' | 'created_at' | 'updated_at'>;
+
+export type OrganizationFinanceYearRow = {
+  organization_id: string;
+  year: number;
+  budget_total: number | null;
+  income: Record<string, number>;
+  expense_programs: number | null;
+  expense_admin: number | null;
+  expense_fundraising: number | null;
+  reserves: number | null;
+  notes: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+export type OrganizationFinanceYearFields = Omit<OrganizationFinanceYearRow, 'organization_id' | 'year' | 'created_by' | 'created_at' | 'updated_at'>;
+
+export type OrganizationExpenseRow = {
+  id: string;
+  organization_id: string;
+  project_id: string | null;
+  spent_on: string;
+  amount: number;
+  category: ExpenseCategory;
+  description: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+export type OrganizationExpenseFields = Pick<OrganizationExpenseRow, 'project_id' | 'spent_on' | 'amount' | 'category' | 'description'>;
+
+export type OrganizationDiagnosticRow = {
+  id: string;
+  organization_id: string;
+  version: string;
+  answers: Record<string, number>;
+  scores: Partial<Record<SigueAxis, number>>;
+  overall: number | null;
+  completed_at: string | null;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type OrganizationChangeLogRow = {
+  id: number;
+  organization_id: string;
+  table_name: string;
+  record_id: string;
+  action: 'insert' | 'update' | 'delete';
+  changes: Json;
+  changed_by: string | null;
+  changed_at: string;
+};
+
 export type EventTranslationRow = {
   event_id: string;
   locale: ContentLocale;
@@ -550,6 +630,11 @@ export interface Database {
       organization_members: TableDefinition<OrganizationMemberRow, OrganizationMemberRow>;
       organization_invitations: TableDefinition<OrganizationInvitationRow, never>;
       organization_notes: TableDefinition<OrganizationNoteRow, { organization_id: string; author_id?: string | null; body: string }>;
+      organization_projects: TableDefinition<OrganizationProjectRow, Partial<OrganizationProjectFields> & { organization_id: string; name: string }, Partial<OrganizationProjectFields>>;
+      organization_finance_years: TableDefinition<OrganizationFinanceYearRow, Partial<OrganizationFinanceYearFields> & { organization_id: string; year: number }, Partial<OrganizationFinanceYearFields>>;
+      organization_expenses: TableDefinition<OrganizationExpenseRow, OrganizationExpenseFields & { organization_id: string }, Partial<OrganizationExpenseFields>>;
+      organization_diagnostics: TableDefinition<OrganizationDiagnosticRow, { organization_id: string; version: string; answers?: Record<string, number>; completed_at?: string | null }, { answers?: Record<string, number>; completed_at?: string | null }>;
+      organization_change_log: TableDefinition<OrganizationChangeLogRow, never>;
       event_translations: TableDefinition<EventTranslationRow, {
         event_id: string;
         locale: ContentLocale;

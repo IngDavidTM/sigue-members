@@ -9,6 +9,12 @@ import { getMyOrganization } from "@/lib/members/organization-queries";
 import { countUpcomingEvents, listMemberWebinars } from "@/lib/members/queries";
 import { createClient } from "@/lib/supabase/server";
 
+import { RadarChart } from "./charts";
+import { axisScores } from "@/lib/members/diagnostic";
+import { financeIndicators, yearSpending } from "@/lib/members/finance";
+import { axisLabel } from "@/lib/members/recordings";
+import { workspaceCopy } from "@/lib/members/workspace-copy";
+import { listDiagnostics, listExpenses, listFinanceYears, listProjects, splitDiagnostics, whenAvailable } from "@/lib/members/workspace-queries";
 import styles from "./members.module.css";
 import { WebinarCard } from "./WebinarCard";
 
@@ -30,6 +36,15 @@ export default async function MemberOverviewPage() {
   ]);
   const org = organizationCopy(locale);
   const organization = mine.available ? mine.organization : null;
+  const ws = workspaceCopy(locale);
+  const year = new Date().getFullYear();
+  const work = organization ? await whenAvailable(() => Promise.all([
+    listDiagnostics(organization.id), listFinanceYears(organization.id), listExpenses(organization.id, { year }), listProjects(organization.id),
+  ])) : null;
+  const latest = work ? splitDiagnostics(work[0]).latest : null;
+  const summary = work ? work[1].find((item) => item.year === year) ?? null : null;
+  const indicators = work ? financeIndicators(summary, yearSpending(summary, work[2], year)) : [];
+  const activeProjects = work ? work[3].filter((project) => project.status === "active").length : 0;
   const firstName = profile?.full_name?.trim().split(/\s+/)[0];
   const lastAccess = user?.last_sign_in_at
     ? new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(new Date(user.last_sign_in_at))
@@ -73,6 +88,28 @@ export default async function MemberOverviewPage() {
         : <p className={styles.empty}>{copy.overview.noWebinars}</p>}
     </section>
 
+    {work ? <div className={styles.panelGrid}>
+      <section className={styles.panel}>
+        <h2>{ws.overview.diagnostic}</h2>
+        {latest ? <RadarChart label={ws.diagnostic.radarLabel} points={axisScores(latest).map((item) => ({ id: item.axis, label: axisLabel(item.axis, locale) ?? item.axis, score: item.score }))} /> : <p className={styles.muted}>{ws.diagnostic.notYetBody}</p>}
+        <Link href="/dashboard/diagnostico" className={styles.textLink}>{latest ? ws.overview.diagnosticSee : ws.overview.diagnosticCta} →</Link>
+      </section>
+      <section className={styles.panel}>
+        <h2>{ws.overview.finances} {year}</h2>
+        {indicators.length ? <dl className={styles.facts}>{indicators.map((indicator) => <div key={indicator.id}>
+          <dt>{ws.finances.indicator[indicator.id].name}</dt>
+          <dd>{indicator.value} {ws.finances.indicator[indicator.id].unit} <span className={styles.levelTag} data-level={indicator.level}>{ws.finances.level[indicator.level]}</span></dd>
+        </div>)}</dl> : <p className={styles.muted}>{ws.finances.indicatorsEmpty}</p>}
+        <Link href="/dashboard/finanzas" className={styles.textLink}>{indicators.length ? ws.finances.title : ws.overview.financesCta} →</Link>
+      </section>
+      <section className={styles.panel}>
+        <h2>{ws.overview.projects}</h2>
+        <p className={styles.bigNumber}>{activeProjects}</p>
+        <p className={styles.muted}>{ws.overview.activeProjects(activeProjects)}</p>
+        <Link href="/dashboard/proyectos" className={styles.textLink}>{ws.overview.projectsCta} →</Link>
+      </section>
+    </div> : null}
+
     <div className={styles.panelGrid}>
       <section className={styles.panel}>
         <h2>{copy.overview.upcoming}</h2>
@@ -86,10 +123,10 @@ export default async function MemberOverviewPage() {
           <div><dt>{copy.overview.lastAccess}</dt><dd>{lastAccess}</dd></div>
         </dl>
       </section>
-      <section className={styles.panel}>
+      {!work ? <section className={styles.panel}>
         <h2>{copy.overview.comingSoon}</h2>
         <ul className={styles.soonList}>{copy.overview.comingSoonItems.map((item) => <li key={item}>{item}</li>)}</ul>
-      </section>
+      </section> : null}
     </div>
   </main>;
 }

@@ -12,8 +12,8 @@ function Label({ label, hint, required, requiredText }: { label: string; hint?: 
 
 export function TextField({ name, label, hint, value, required, requiredText, type = "text", maxLength, multiline, placeholder, inputMode, autoComplete }: {
   name: string; label: string; hint?: string; value?: string | number | null; required?: boolean; requiredText?: string;
-  type?: "text" | "email" | "url" | "tel" | "number"; maxLength?: number; multiline?: boolean; placeholder?: string;
-  inputMode?: "numeric" | "url" | "email" | "tel"; autoComplete?: string;
+  type?: "text" | "email" | "url" | "tel" | "number" | "date"; maxLength?: number; multiline?: boolean; placeholder?: string;
+  inputMode?: "numeric" | "decimal" | "url" | "email" | "tel"; autoComplete?: string;
 }) {
   return <label className={styles.field}>
     <Label label={label} hint={hint} required={required} requiredText={requiredText} />

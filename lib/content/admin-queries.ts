@@ -135,3 +135,37 @@ export async function getAdminOrganization(id: string) {
     reviewer: organization.data.reviewed_by ? byId.get(organization.data.reviewed_by) ?? null : null,
   };
 }
+
+/** Projects, finances and assessments of one organization, for its admin page. Null while the tables are missing. */
+export async function getAdminOrganizationWork(id: string) {
+  await requireAdmin();
+  const supabase = await createClient();
+  const [projects, years, expenses, diagnostics] = await Promise.all([
+    supabase.from("organization_projects").select("*").eq("organization_id", id).order("created_at", { ascending: false }),
+    supabase.from("organization_finance_years").select("*").eq("organization_id", id).order("year", { ascending: false }),
+    supabase.from("organization_expenses").select("amount,category,spent_on,project_id").eq("organization_id", id).limit(5000),
+    supabase.from("organization_diagnostics").select("*").eq("organization_id", id).not("completed_at", "is", null).order("completed_at", { ascending: false }),
+  ]);
+  if ([projects, years, expenses, diagnostics].some((result) => isMissingRelation(result.error))) return null;
+  for (const result of [projects, years, expenses, diagnostics]) if (result.error) throw new Error(result.error.message);
+  return { projects: projects.data!, years: years.data!, expenses: expenses.data!, diagnostics: diagnostics.data! };
+}
+
+/** Everything the aggregate view needs: organizations, their latest assessment and finance years. */
+export async function getAdminMembersAnalysis() {
+  await requireAdmin();
+  const supabase = await createClient();
+  const [organizations, diagnostics, years, projects] = await Promise.all([
+    supabase.from("organizations").select("id,name,status,country,annual_budget_range,entity_type,causes"),
+    supabase.from("organization_diagnostics").select("organization_id,scores,overall,completed_at").not("completed_at", "is", null).order("completed_at", { ascending: false }),
+    supabase.from("organization_finance_years").select("*").order("year", { ascending: false }),
+    supabase.from("organization_projects").select("organization_id,status,sigue_axis,beneficiaries_actual"),
+  ]);
+  if ([organizations, diagnostics, years, projects].some((result) => isMissingRelation(result.error))) return null;
+  for (const result of [organizations, diagnostics, years, projects]) if (result.error) throw new Error(result.error.message);
+  const latest = new Map<string, NonNullable<typeof diagnostics.data>[number]>();
+  for (const row of diagnostics.data!) if (!latest.has(row.organization_id)) latest.set(row.organization_id, row);
+  const latestYear = new Map<string, NonNullable<typeof years.data>[number]>();
+  for (const row of years.data!) if (!latestYear.has(row.organization_id)) latestYear.set(row.organization_id, row);
+  return { organizations: organizations.data!, latestDiagnostic: latest, latestYear, projects: projects.data! };
+}
