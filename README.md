@@ -32,3 +32,9 @@ npm run content:english:apply   # Aplica inglés sin pisar cambios editoriales
 Aplica en orden los archivos de `supabase/migrations` antes de desplegar una versión que dependa de ellos. El procedimiento, variables, correo, cron y verificaciones están documentados en [docs/admin-content-production.md](docs/admin-content-production.md). El estado de la migración desde WordPress está en [docs/wordpress-migration-plan.md](docs/wordpress-migration-plan.md).
 
 El panel vive bajo `/admin`. Los blogs, eventos, taxonomías, formularios, respuestas y comentarios se administran allí; Supabase conserva el contenido y los medios optimizados.
+
+## Licencia
+
+El código original de SIGUE Network en este repositorio y su documentación técnica se publican bajo la [licencia MIT](LICENSE).
+
+La licencia excluye la marca, los logotipos, el contenido editorial, las fotografías, los materiales institucionales y los datos de SIGUE Network. Los componentes y materiales de terceros conservan sus respectivas licencias.
