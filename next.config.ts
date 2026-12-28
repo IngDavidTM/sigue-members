@@ -3,16 +3,37 @@ import type { NextConfig } from "next";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
-// Baseline security headers for every response. The CSP only sets directives
-// that cannot break third-party embeds (Zeffy, YouTube, Google Docs/Maps):
-// it blocks other sites from framing ours, plugins (<object>/<embed>) and
-// <base> tag hijacking. Script/style sources are intentionally not restricted
-// yet; tightening them needs a nonce-based setup and its own testing.
+const isProd = process.env.NODE_ENV === "production";
+
+const cspDirectives = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "frame-src 'self' https://www.zeffy.com https://www.google.com https://www.youtube-nocookie.com https://player.vimeo.com",
+  "img-src 'self' data: blob: https:",
+  "media-src 'self' https:",
+  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://www.zeffy.com",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+];
+
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests",
+    value: cspDirectives.join("; "),
   },
+  ...(isProd
+    ? [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=31536000; includeSubDomains",
+        },
+      ]
+    : []),
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

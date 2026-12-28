@@ -54,7 +54,7 @@ export default async function DonacionPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <DonationEmbed locale={locale} />
     </>
   );

@@ -52,7 +52,7 @@ export default async function EventsPage({ params }: Props) {
     inLanguage: locale,
   };
   return <div className={styles.root}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <section className={styles.hero} style={heroStyle}><div><span>{es ? "Conectar · aprender · servir" : "Connect · learn · serve"}</span><h1>{es ? "Eventos" : "Events"}</h1><p>{es ? "Espacios de formación y conexión que convierten ideas en acciones de impacto." : "Learning and connection spaces that turn ideas into impact."}</p></div></section>
     <div className={styles.container}>
       <section className={styles.eventSection}><h2 className={styles.sectionHeading}>{es ? "Próximos eventos" : "Upcoming events"}</h2>{upcoming.length ? <div className={styles.eventGrid}>{upcoming.map((item) => <EventCard key={item.event.id} item={item} locale={locale} />)}</div> : <div className={styles.empty}><h2>{es ? "Nuevas fechas próximamente" : "New dates coming soon"}</h2><p>{es ? "Vuelve pronto para conocer nuestra agenda." : "Check back soon for our schedule."}</p></div>}</section>

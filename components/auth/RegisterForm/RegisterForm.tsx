@@ -53,7 +53,8 @@ export function RegisterForm() {
         }
 
         if (!passwordVal) errors.password = "Este campo es obligatorio";
-        else if (passwordVal.length < 8) errors.password = "La contraseña debe tener al menos 8 caracteres";
+        else if (passwordVal.length < 10) errors.password = "La contraseña debe tener al menos 10 caracteres";
+        else if (passwordVal.length > 128) errors.password = "La contraseña no puede superar los 128 caracteres";
 
         if (!confirmPasswordVal) errors.confirmPassword = "Este campo es obligatorio";
 

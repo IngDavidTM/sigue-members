@@ -1,10 +1,16 @@
 import "server-only";
 
+import { z } from "zod";
+
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getFieldOptions } from "@/lib/forms/options";
 
 function escapeHtml(value: string) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}
+
+function sanitizeHeaderValue(value: string) {
+  return value.replace(/[\r\n\u0000-\u001f]+/g, " ").trim().slice(0, 200);
 }
 
 export async function deliverFormNotification(submissionId: string) {
@@ -38,11 +44,14 @@ export async function deliverFormNotification(submissionId: string) {
   const payload: Record<string, unknown> = {
     from: process.env.FORM_FROM_EMAIL || "SIGUE Network <formularios@siguenetwork.org>",
     to: notification.data.recipients,
-    subject: notification.data.subject,
+    subject: sanitizeHeaderValue(notification.data.subject),
     text: lines.map((line) => `${line.label}:\n${line.value}`).join("\n\n"),
     html: `<h1>${escapeHtml(form.data.name)}</h1>${lines.map((line) => `<p><strong>${escapeHtml(line.label)}</strong><br>${escapeHtml(line.value).replaceAll("\n", "<br>")}</p>`).join("")}`,
   };
-  if (typeof replyTo === "string" && replyTo.includes("@")) payload.reply_to = replyTo;
+  if (typeof replyTo === "string") {
+    const parsedReplyTo = z.email().safeParse(replyTo.trim());
+    if (parsedReplyTo.success) payload.reply_to = parsedReplyTo.data;
+  }
   const attemptedAt = new Date().toISOString();
   try {
     const response = await fetch("https://api.resend.com/emails", { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json", "idempotency-key": `form-submission-${submissionId}` }, body: JSON.stringify(payload), signal: AbortSignal.timeout(15000) });
