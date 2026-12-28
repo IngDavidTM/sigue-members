@@ -18,7 +18,7 @@ export default async function HerramientasPage({ params }: { params: Promise<{ l
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolsStructuredData(locale, null)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolsStructuredData(locale, null)).replace(/</g, "\\u003c") }}
       />
       <ToolsLibraryLanding locale={locale} newsletterForm={newsletterForm} />
     </>

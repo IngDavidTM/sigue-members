@@ -69,7 +69,7 @@ export default async function SigueHubPage({ params }: { params: Promise<{ local
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <HubLanding locale={locale} />
     </>

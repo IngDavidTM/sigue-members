@@ -29,8 +29,12 @@ export async function registerWithEmail(formData: FormData) {
         return { error: "Debes aceptar la política de privacidad." };
     }
 
-    if (password.length < 8) {
-        return { error: "La contraseña debe tener al menos 8 caracteres." };
+    if (password.length < 10) {
+        return { error: "La contraseña debe tener al menos 10 caracteres." };
+    }
+
+    if (password.length > 128) {
+        return { error: "La contraseña no puede superar los 128 caracteres." };
     }
 
     const data = { email, password };

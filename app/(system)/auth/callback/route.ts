@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 
+import { safeAuthCallbackPath } from "@/lib/auth/next-path";
 import { createClient } from "@/lib/supabase/server";
 import { getURL } from "@/lib/utils";
 
@@ -14,15 +15,9 @@ export async function GET(request: Request) {
         const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
         if (!error) {
-            let destination = requestedNext;
+            let destination = safeAuthCallbackPath(requestedNext);
 
-            const isSafeLocalPath =
-                destination?.startsWith("/") &&
-                !destination.startsWith("//") &&
-                !destination.includes("\\") &&
-                !destination.includes("://");
-
-            if (!isSafeLocalPath) {
+            if (!destination) {
                 const { data: profile } = await supabase
                     .from("profiles")
                     .select("role")

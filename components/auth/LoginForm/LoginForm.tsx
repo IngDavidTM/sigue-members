@@ -108,13 +108,6 @@ export function LoginForm({ next }: { next?: string | null }) {
                         />
                     </div>
 
-                    <div className={styles.optionsRow}>
-                        <label className={styles.checkboxLabel}>
-                            <input type="checkbox" name="remember" className={styles.checkbox} />
-                            Recordarme
-                        </label>
-                    </div>
-
                     {errorStr && <p className={sharedStyles.errorMessage}>{errorStr}</p>}
 
                     <div className={sharedStyles.actions}>

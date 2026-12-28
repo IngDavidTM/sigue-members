@@ -63,7 +63,7 @@ export default async function RecursosPage({ params }: { params: Promise<{ local
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
       />
       <ResourcesLanding locale={locale} />
     </>

@@ -61,7 +61,7 @@ export default async function UnetePage({ params }: { params: Promise<{ locale: 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <JoinPageContent interestFormAvailable={Boolean(interestForm)} />
       {interestForm ? <LeadCaptureSection id="voluntariado-interes" form={interestForm} locale={locale} sourcePath={`/${locale}/unete`} /> : null}
     </>

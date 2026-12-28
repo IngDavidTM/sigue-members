@@ -54,7 +54,7 @@ export default async function EcosystemPage({ params }: { params: Promise<{ loca
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <EcosystemLanding locale={locale} />
     </>
   );

@@ -23,7 +23,7 @@ export default async function HerramientasEjePage({ params }: { params: Promise<
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolsStructuredData(locale, axis.slug)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildToolsStructuredData(locale, axis.slug)).replace(/</g, "\\u003c") }}
       />
       <ToolsLibraryLanding locale={locale} axis={axis.slug} newsletterForm={newsletterForm} />
     </>
