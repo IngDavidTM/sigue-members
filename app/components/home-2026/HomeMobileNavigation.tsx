@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Heart, Menu, X } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import NavigationIcon from '@/app/components/site-2026/NavigationIcon';
 import {
   localizedNavigationHref,
@@ -71,11 +71,34 @@ export default function HomeMobileNavigation({
   label: string;
 }) {
   const detailsRef = useRef<HTMLDetailsElement>(null);
+  const summaryRef = useRef<HTMLElement>(null);
   const closeMenu = () => detailsRef.current?.removeAttribute('open');
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && detailsRef.current?.open) {
+        detailsRef.current.removeAttribute('open');
+        summaryRef.current?.focus();
+      }
+    };
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (detailsRef.current?.open && event.target instanceof Node && !detailsRef.current.contains(event.target)) {
+        detailsRef.current.removeAttribute('open');
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handlePointerDown);
+    };
+  }, []);
 
   return (
     <details ref={detailsRef} className={styles.mobileMenu}>
-      <summary aria-label={label}>
+      <summary ref={summaryRef} aria-label={label}>
         <Menu className={styles.menuOpenIcon} size={27} aria-hidden="true" />
         <X className={styles.menuCloseIcon} size={27} aria-hidden="true" />
       </summary>

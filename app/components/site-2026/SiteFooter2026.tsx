@@ -88,10 +88,10 @@ export default function SiteFooter2026({ locale }: { locale: Locale }) {
         <p>{c.rights}</p>
         <Link href={`/${locale}/politica-de-privacidad`}>{c.privacy}</Link>
         <nav aria-label={locale === 'es' ? 'Redes sociales' : 'Social media'}>
-          <a href="https://www.instagram.com/siguenetwork/" target="_blank" rel="noreferrer">INSTAGRAM</a>
-          <a href="https://www.facebook.com/people/SIGUE-Network/61566310019607/" target="_blank" rel="noreferrer">FACEBOOK</a>
-          <a href="https://www.linkedin.com/company/sigue-network/" target="_blank" rel="noreferrer">LINKEDIN</a>
-          <a href="https://www.youtube.com/@SIGUENetwork" target="_blank" rel="noreferrer">YOUTUBE</a>
+          <a href="https://www.instagram.com/siguenetwork/" target="_blank" rel="noopener noreferrer">INSTAGRAM</a>
+          <a href="https://www.facebook.com/people/SIGUE-Network/61566310019607/" target="_blank" rel="noopener noreferrer">FACEBOOK</a>
+          <a href="https://www.linkedin.com/company/sigue-network/" target="_blank" rel="noopener noreferrer">LINKEDIN</a>
+          <a href="https://www.youtube.com/@SIGUENetwork" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
         </nav>
       </div>
     </footer>

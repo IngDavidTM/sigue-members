@@ -67,6 +67,11 @@ const content = {
       ],
       cta: 'Hazte miembro de SIGUE',
       galleryAlt: 'Participantes y miembros de SIGUE Network',
+      galleryPhotos: [
+        ['community-1.webp', 'Líderes de organizaciones compartiendo en una mesa de trabajo durante un encuentro de SIGUE Network'],
+        ['community-2.webp', 'Grupo de participantes y miembros de SIGUE Network con camisetas de la comunidad al aire libre'],
+        ['community-3.webp', 'Participantes dialogando alrededor de una mesa en una jornada de formación de SIGUE Network'],
+      ],
     },
     impact: {
       label: 'NUESTRO PRIMER AÑO',
@@ -241,6 +246,11 @@ const content = {
       ],
       cta: 'Become a SIGUE member',
       galleryAlt: 'SIGUE Network participants and members',
+      galleryPhotos: [
+        ['community-1.webp', 'Organization leaders collaborating around a table during a SIGUE Network gathering'],
+        ['community-2.webp', 'Group of SIGUE Network members and participants outdoors wearing community t-shirts'],
+        ['community-3.webp', 'Participants talking around a workshop table during a SIGUE Network training session'],
+      ],
     },
     impact: {
       label: 'OUR FIRST YEAR',
@@ -395,7 +405,7 @@ export default function HomeLanding({ locale }: { locale: Locale }) {
         ]}
       />
 
-      <main id="contenido-principal">
+      <div id="contenido-principal">
         <section className={styles.hero} aria-labelledby="home-hero-title">
           <div className={styles.heroInner}>
             <p className={`${styles.eyebrow} ${styles.heroEyebrow}`}>{c.hero.eyebrow}</p>
@@ -460,9 +470,9 @@ export default function HomeLanding({ locale }: { locale: Locale }) {
             </div>
             <div className={styles.centeredButton}><PrimaryLink locale={locale} href="/miembros-sigue" analyticsId="membership_click">{c.audience.cta}</PrimaryLink></div>
           </div>
-          <div className={styles.communityGallery} aria-label={c.audience.galleryAlt}>
-            {['community-1.webp', 'community-2.webp', 'community-3.webp'].map((file) => (
-              <div key={file}><Image src={`/images/home-2026/${file}`} alt="" fill sizes="33vw" className={styles.coverImage} /></div>
+          <div className={styles.communityGallery} role="group" aria-label={c.audience.galleryAlt}>
+            {c.audience.galleryPhotos.map(([file, alt]) => (
+              <div key={file}><Image src={`/images/home-2026/${file}`} alt={alt} fill sizes="33vw" className={styles.coverImage} /></div>
             ))}
           </div>
           <div id="impacto" className={styles.impactBand}>
@@ -609,7 +619,7 @@ export default function HomeLanding({ locale }: { locale: Locale }) {
             </Reveal>
           </div>
         </section>
-      </main>
+      </div>
 
     </div>
   );

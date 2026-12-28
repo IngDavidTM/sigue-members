@@ -380,7 +380,7 @@ export default function EcosystemLanding({ locale }: { locale: Locale }) {
   return (
     <div className={styles.page} data-ecosystem-page>
       <a className={styles.skipLink} href="#ecosystem-content">{c.skip}</a>
-      <main id="ecosystem-content">
+      <div id="ecosystem-content">
         <section className={styles.hero} aria-labelledby="ecosystem-title">
           <div className={styles.heroIdentity} aria-label={`${c.hero.identity[0]} ${c.hero.identity[1]} ${c.hero.identity[2]}`}>
             <span>{c.hero.identity[0]}</span><b>{c.hero.identity[1]}</b><span>{c.hero.identity[2]}</span>
@@ -572,7 +572,7 @@ export default function EcosystemLanding({ locale }: { locale: Locale }) {
             })}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
