@@ -6,3 +6,11 @@
 export function isMissingRelation(error: { code?: string } | null | undefined) {
   return error?.code === "PGRST205" || error?.code === "42P01";
 }
+
+export function isMissingFunction(error: { code?: string } | null | undefined) {
+  return error?.code === "PGRST202" || error?.code === "42883";
+}
+
+export function isMissingColumn(error: { code?: string } | null | undefined) {
+  return error?.code === "PGRST204" || error?.code === "42703";
+}

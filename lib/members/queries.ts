@@ -121,3 +121,110 @@ export async function countUpcomingEvents() {
   if (error) return 0;
   return count ?? 0;
 }
+
+export type MemberUpcomingEvent = {
+  id: string;
+  startsAt: string;
+  endsAt: string;
+  timezone: string;
+  allDay: boolean;
+  attendanceMode: "in_person" | "virtual" | "hybrid";
+  title: string;
+  excerpt: string | null;
+  slug: string;
+  publicPath: string;
+  registrationUrl: string | null;
+  registrationDeadline: string | null;
+  isFree: boolean;
+  venueLabel: string | null;
+  virtualUrl: string | null;
+};
+
+/** Published upcoming events for the member Agenda and Overview strip. */
+export async function listUpcomingMemberEvents(locale: MemberLocale, options: { limit?: number } = {}): Promise<MemberUpcomingEvent[]> {
+  const supabase = await createClient();
+  const now = new Date().toISOString();
+  const { data: events, error } = await supabase
+    .from("events")
+    .select("id,starts_at,ends_at,timezone,all_day,attendance_mode,venue_id,registration_url,registration_deadline,is_free")
+    .eq("status", "published")
+    .lte("published_at", now)
+    .gte("ends_at", now)
+    .order("starts_at", { ascending: true });
+  if (isMissingRelation(error) || error || !events?.length) return [];
+
+  const sliced = options.limit ? events.slice(0, options.limit) : events;
+  const ids = sliced.map((item) => item.id);
+  const venueIds = sliced.flatMap((item) => (item.venue_id ? [item.venue_id] : []));
+
+  const [translationsResult, venuesResult, accessResult] = await Promise.all([
+    supabase.from("event_translations").select("event_id,locale,title,slug,excerpt").in("event_id", ids),
+    venueIds.length
+      ? supabase.from("event_venues").select("id,name,city,country").in("id", venueIds)
+      : Promise.resolve({ data: [] as Array<{ id: string; name: string; city: string | null; country: string | null }>, error: null }),
+    supabase.from("public_event_access").select("event_id,virtual_url").in("event_id", ids),
+  ]);
+  if (translationsResult.error) return [];
+
+  const venues = new Map((venuesResult.data ?? []).map((v) => [v.id, v]));
+  const access = new Map((accessResult.data ?? []).map((a) => [a.event_id, a.virtual_url]));
+
+  return sliced.flatMap((event) => {
+    const translations = (translationsResult.data ?? []).filter((t) => t.event_id === event.id);
+    const chosen = translations.find((t) => t.locale === locale) ?? translations[0];
+    if (!chosen) return [];
+    const venue = event.venue_id ? venues.get(event.venue_id) : null;
+    const venueLabel = venue ? [venue.name, venue.city, venue.country].filter(Boolean).join(", ") : null;
+    return [{
+      id: event.id,
+      startsAt: event.starts_at,
+      endsAt: event.ends_at,
+      timezone: event.timezone,
+      allDay: event.all_day,
+      attendanceMode: event.attendance_mode,
+      title: chosen.title,
+      excerpt: chosen.excerpt,
+      slug: chosen.slug,
+      publicPath: `/${chosen.locale}/evento/${chosen.slug}`,
+      registrationUrl: event.registration_url,
+      registrationDeadline: event.registration_deadline,
+      isFree: event.is_free,
+      venueLabel,
+      virtualUrl: access.get(event.id) ?? null,
+    }];
+  });
+}
+
+/** Downloadable materials attached to published past event recordings. */
+export async function listMemberWebinarMaterials(locale: MemberLocale) {
+  const supabase = await createClient();
+  const { data: recordings, error } = await supabase
+    .from("event_recordings")
+    .select("event_id,sigue_axis,materials")
+    .eq("is_published", true);
+  if (isMissingRelation(error) || error || !recordings?.length) return [];
+
+  const withMaterials = recordings.filter((item) => Array.isArray(item.materials) && item.materials.length > 0);
+  if (!withMaterials.length) return [];
+
+  const ids = withMaterials.map((item) => item.event_id);
+  const [eventsResult, translationsResult] = await Promise.all([
+    supabase.from("events").select("id").in("id", ids).in("status", ["published", "cancelled"]).lte("ends_at", new Date().toISOString()),
+    supabase.from("event_translations").select("event_id,locale,title").in("event_id", ids),
+  ]);
+  if (eventsResult.error || translationsResult.error) return [];
+
+  const validIds = new Set(eventsResult.data.map((event) => event.id));
+  return withMaterials
+    .filter((rec) => validIds.has(rec.event_id))
+    .map((rec) => {
+      const translations = translationsResult.data.filter((t) => t.event_id === rec.event_id);
+      const chosen = translations.find((t) => t.locale === locale) ?? translations[0];
+      return {
+        eventId: rec.event_id,
+        eventTitle: chosen?.title ?? "SIGUE Network",
+        axis: rec.sigue_axis,
+        materials: rec.materials ?? [],
+      };
+    });
+}
