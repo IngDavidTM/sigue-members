@@ -5,10 +5,12 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { requireUser } from "@/lib/auth/authorization";
+import { parseDirectorySettings } from "@/lib/members/directory";
 import { getMemberLocale } from "@/lib/members/locale";
 import { canEdit, isOnboardingStep, parseStep, STEPS } from "@/lib/members/organization";
 import { organizationCopy } from "@/lib/members/organization-copy";
 import { getMyOrganization } from "@/lib/members/organization-queries";
+import { isMissingColumn } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
 import { getURL } from "@/lib/utils";
 
@@ -164,8 +166,6 @@ export async function saveDirectorySettings(_state: MemberFormState, formData: F
   if (!mine.available || !mine.organization) redirect("/dashboard/organizacion");
   if (!canEdit(mine.role)) return { error: text.errors.readOnly };
 
-  const { parseDirectorySettings } = await import("@/lib/members/directory");
-  const { isMissingColumn } = await import("@/lib/supabase/errors");
   const { data, errors } = parseDirectorySettings(formData);
   if (errors || !data) {
     const fieldErrors = Object.fromEntries(

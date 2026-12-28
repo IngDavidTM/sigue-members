@@ -1,20 +1,10 @@
+import { SIGUE_AXES } from "@/lib/members/recordings";
+
 type RadarPoint = { id: string; label: string; letter?: string; score: number | null };
 
-const AXIS_COLORS: Record<string, string> = {
-  servir: "#ef1351",
-  impactar: "#5d17eb",
-  guiar: "#502076",
-  unir: "#b41ba1",
-  equipar: "#806392",
-};
-
-const AXIS_LETTERS: Record<string, string> = {
-  servir: "S",
-  impactar: "I",
-  guiar: "G",
-  unir: "U",
-  equipar: "E",
-};
+const AXIS_BY_ID = new Map<string, { color: string; letter: string }>(
+  SIGUE_AXES.map((axis) => [axis.id, { color: axis.color, letter: axis.letter }]),
+);
 
 const SIZE = 300;
 const CENTER = SIZE / 2;
@@ -112,8 +102,9 @@ export function RadarChart({
           ? points.map((item, index) => {
               const [x, y] = current[index];
               const [lx, ly] = point(index, total, 5, radius + 27);
-              const color = AXIS_COLORS[item.id] ?? VIOLET;
-              const letter = item.letter ?? AXIS_LETTERS[item.id] ?? item.label.charAt(0).toUpperCase();
+              const meta = AXIS_BY_ID.get(item.id);
+              const color = meta?.color ?? VIOLET;
+              const letter = item.letter ?? meta?.letter ?? item.label.charAt(0).toUpperCase();
               const isSelected = activeId === item.id;
               return (
                 <g

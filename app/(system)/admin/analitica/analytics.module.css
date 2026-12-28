@@ -1,0 +1,682 @@
+/* ==== Bento Analytics & Executive Overview · SIGUE 2027 ==== */
+.page {
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: clamp(22px, 3.5vw, 36px) clamp(16px, 3vw, 32px) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+
+.headerText {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #5d17eb;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.header h1 {
+  margin: 2px 0 6px;
+  color: #502076;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.header p:not(.eyebrow) {
+  max-width: 64ch;
+  margin: 0;
+  color: #806392;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.headerControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.windowTabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #e7def4;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.windowTab {
+  padding: 7px 13px;
+  border-radius: 10px;
+  color: #806392;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.windowTab:hover {
+  color: #502076;
+  background: #f8f4fd;
+}
+
+.windowTabActive,
+.windowTabActive:hover {
+  background: #502076;
+  color: #fff;
+}
+
+.primaryBtn,
+.outlineBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.primaryBtn {
+  border: 0;
+  background: #ef1351;
+  color: #fff;
+}
+
+.primaryBtn:hover {
+  background: #c4124c;
+}
+
+.outlineBtn {
+  border: 1px solid #d9cae7;
+  background: #fff;
+  color: #502076;
+}
+
+.outlineBtn:hover {
+  border-color: #5d17eb;
+  background: #f8f4fd;
+  color: #5d17eb;
+}
+
+.primaryBtn:focus-visible,
+.outlineBtn:focus-visible,
+.windowTab:focus-visible,
+.inlineLink:focus-visible,
+.actionCard:focus-visible,
+.priorityLink:focus-visible {
+  outline: 2px solid #ef1351;
+  outline-offset: 2px;
+}
+
+.notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid #d9cae7;
+  border-radius: 16px;
+  background: #fff;
+  color: #502076;
+  font-size: 0.9rem;
+  line-height: 1.48;
+}
+
+.notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #5d17eb;
+}
+
+/* 12-Column Bento Grid ----------------------------------------------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.span3 { grid-column: span 3; }
+.span4 { grid-column: span 4; }
+.span5 { grid-column: span 5; }
+.span6 { grid-column: span 6; }
+.span7 { grid-column: span 7; }
+.span8 { grid-column: span 8; }
+.span12 { grid-column: span 12; }
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #e7def4;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.tilePlum {
+  border-color: transparent;
+  background: #502076;
+  color: #fff;
+}
+
+.tileHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tileHead h2 {
+  margin: 0;
+  color: #502076;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.tilePlum .tileHead h2 {
+  color: #fff;
+}
+
+.tileSub {
+  margin: 3px 0 0;
+  color: #806392;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.tilePlum .tileSub {
+  color: #e0caff;
+}
+
+.inlineLink {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #5d17eb;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+}
+
+/* KPI Tiles ---------------------------------------------------------- */
+.kpiTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #f3edfd;
+  color: #5d17eb;
+}
+
+.kpiIconRose {
+  background: #ffe5f2;
+  color: #ef1351;
+}
+
+.kpiIconPlum {
+  background: #efe6f6;
+  color: #502076;
+}
+
+.kpiIconMagenta {
+  background: #f9e1f5;
+  color: #b41ba1;
+}
+
+.kpiLabel {
+  color: #806392;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.kpiValue {
+  color: #502076;
+  font-size: clamp(1.7rem, 2.3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiFoot {
+  margin-top: auto;
+  color: #806392;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.deltaUp {
+  background: #dcf7e9;
+  color: #14643d;
+}
+
+.deltaDown {
+  background: #ffe5f2;
+  color: #c4124c;
+}
+
+.deltaNeutral {
+  background: #f3edfd;
+  color: #5d17eb;
+}
+
+/* Chart Legend ------------------------------------------------------- */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  color: #806392;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.swatchDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Ranked Metric Lists ------------------------------------------------ */
+.rankList {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rankItem {
+  display: grid;
+  gap: 5px;
+}
+
+.rankRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rankMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rankTitle {
+  overflow: hidden;
+  color: #4a154b;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankPath {
+  overflow: hidden;
+  color: #806392;
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankCount {
+  flex-shrink: 0;
+  color: #502076;
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rankMeta {
+  color: #806392;
+  font-weight: 600;
+}
+
+.barTrack {
+  height: 6px;
+  border-radius: 999px;
+  background: #f3edfd;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #5d17eb;
+}
+
+.barFillPlum {
+  background: #502076;
+}
+
+.barFillRose {
+  background: #ef1351;
+}
+
+.barFillMagenta {
+  background: #b41ba1;
+}
+
+/* Priority Queue (Plum Tile on Overview) ----------------------------- */
+.priorityList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.priorityLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.priorityLink:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.priorityBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #fff;
+  color: #502076;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.priorityBadgeAlert {
+  background: #ef1351;
+  color: #fff;
+}
+
+/* Quick Actions Grid ------------------------------------------------- */
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.actionCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border: 1px solid #e7def4;
+  border-radius: 16px;
+  background: #fff;
+  color: #502076;
+  font-size: 0.9rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.actionCard:hover {
+  border-color: #5d17eb;
+  background: #f8f4fd;
+}
+
+.actionCardIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f3edfd;
+  color: #5d17eb;
+}
+
+.actionCardText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.actionCardText small {
+  color: #806392;
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+/* Data Tables inside Analytics Tiles --------------------------------- */
+.tableScroll {
+  overflow-x: auto;
+  scrollbar-gutter: stable;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.compactTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 540px;
+}
+
+.compactTable th,
+.compactTable td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #f0e8fa;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.compactTable th {
+  color: #806392;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.compactTable td {
+  color: #4a154b;
+  font-size: 0.86rem;
+}
+
+.compactTable tr:last-child td {
+  border-bottom: 0;
+}
+
+.compactTable a {
+  color: #5d17eb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.compactTable a:hover {
+  text-decoration: underline;
+}
+
+.numCell {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f3edfd;
+  color: #502076;
+  font-size: 0.74rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.pillNew {
+  background: #ffe5f2;
+  color: #b40e3f;
+}
+
+.pillRead {
+  background: #ece4ff;
+  color: #5d17eb;
+}
+
+.pillArchived {
+  background: #f1ecf4;
+  color: #6b527c;
+}
+
+.emptyNote {
+  margin: 4px 0;
+  color: #806392;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.splitStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f0e8fa;
+}
+
+.splitStat {
+  display: grid;
+  gap: 2px;
+}
+
+.splitStat small {
+  color: #806392;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.splitStat strong {
+  color: #502076;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Breakpoints --------------------------------------------- */
+@media (max-width: 1120px) {
+  .span3 { grid-column: span 6; }
+  .span4 { grid-column: span 6; }
+  .span4Last { grid-column: span 12; }
+  .span5,
+  .span7,
+  .span8 { grid-column: span 12; }
+  .actionsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .span3,
+  .span4,
+  .span4Last,
+  .span5,
+  .span6,
+  .span7,
+  .span8,
+  .span12 {
+    grid-column: span 12;
+  }
+
+  .actionsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerControls {
+    width: 100%;
+  }
+
+  .windowTabs {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .windowTab {
+    flex: 1;
+    text-align: center;
+    padding: 7px 8px;
+  }
+}
