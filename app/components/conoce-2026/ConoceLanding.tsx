@@ -1,10 +1,30 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, BriefcaseBusiness, GraduationCap, HeartHandshake, Instagram, Linkedin } from 'lucide-react';
+import { ArrowRight, BriefcaseBusiness, GraduationCap, HeartHandshake } from 'lucide-react';
 import Reveal from '@/app/components/ui/Reveal';
 import { JsonLd, breadcrumbNode, founderNode, organizationNode, webPageNode } from '@/lib/structured-data';
 import { conoceContent, type ConoceLocale } from './content';
 import styles from './ConoceLanding.module.css';
+
+function LinkedinMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function InstagramMark() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 
 function localizedHref(locale: ConoceLocale, href: string) {
   if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return href;
@@ -329,7 +349,7 @@ export default function ConoceLanding({ locale }: { locale: ConoceLocale }) {
           </div>
           <div className={styles.founderFooter}>
             <ActionLink locale={locale} href="https://sandraprieto.org">{c.founder.cta}</ActionLink>
-            <div className={styles.founderSocials} aria-hidden="true"><Linkedin /><Instagram /></div>
+            <div className={styles.founderSocials} aria-hidden="true"><LinkedinMark /><InstagramMark /></div>
           </div>
         </section>
 
