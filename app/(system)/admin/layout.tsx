@@ -1,23 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  CalendarDays,
-  ClipboardList,
-  FileText,
-  FolderTree,
-  Gauge,
-  LogOut,
-  MapPin,
-  MessageSquareText,
-  Inbox,
-  Tags,
-  Building2,
-} from "lucide-react";
+import { ArrowLeft, LayoutDashboard, LogOut } from "lucide-react";
 
 import { requireAdmin } from "@/lib/auth/authorization";
+import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/services/auth/logout";
 
+import { AdminNav, type AdminNavItem } from "./AdminNav";
 import styles from "./admin.module.css";
 
 export const metadata: Metadata = {
@@ -25,74 +15,103 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const navigation = [
-  { href: "/admin", label: "Resumen", icon: Gauge },
-  { href: "/admin/blogs", label: "Blogs", icon: FileText },
-  { href: "/admin/series", label: "Series", icon: FolderTree },
-  { href: "/admin/tags", label: "Etiquetas", icon: Tags },
-  { href: "/admin/comentarios", label: "Comentarios", icon: MessageSquareText },
-  { href: "/admin/miembros", label: "Miembros", icon: Building2 },
-  { href: "/admin/eventos", label: "Eventos", icon: CalendarDays },
-  { href: "/admin/sedes", label: "Sedes", icon: MapPin },
-  { href: "/admin/formularios", label: "Formularios", icon: ClipboardList },
-  { href: "/admin/respuestas", label: "Respuestas", icon: Inbox },
-];
+async function getPendingBadges() {
+  const supabase = await createClient();
+  const [newLeads, pendingComments, submittedOrgs] = await Promise.all([
+    supabase.from("dynamic_form_submissions").select("id", { count: "exact", head: true }).eq("status", "new"),
+    supabase.from("blog_comments").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    supabase.from("organizations").select("id", { count: "exact", head: true }).eq("status", "submitted"),
+  ]);
+  return {
+    newLeads: newLeads.count ?? 0,
+    pendingComments: pendingComments.count ?? 0,
+    submittedOrgs: submittedOrgs.count ?? 0,
+  };
+}
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const profile = await requireAdmin();
+  const [profile, badges] = await Promise.all([requireAdmin(), getPendingBadges()]);
+  const displayName = profile.full_name?.trim() || profile.email || "Administrador";
+
+  const items: AdminNavItem[] = [
+    { href: "/admin", label: "Resumen", icon: "overview", exact: true, groupLabel: "Panel" },
+    { href: "/admin/analitica", label: "Analítica y Leads", icon: "analytics" },
+    {
+      href: "/admin/miembros",
+      label: "Miembros",
+      icon: "members",
+      excludePrefix: "/admin/miembros/analisis",
+      dividerBefore: true,
+      groupLabel: "Comunidad y Leads",
+      badge: badges.submittedOrgs,
+    },
+    { href: "/admin/miembros/analisis", label: "Análisis de red", icon: "network" },
+    { href: "/admin/respuestas", label: "Respuestas y Leads", icon: "leads", badge: badges.newLeads },
+    { href: "/admin/formularios", label: "Formularios", icon: "forms" },
+    { href: "/admin/blogs", label: "Blogs", icon: "blogs", dividerBefore: true, groupLabel: "Contenido" },
+    { href: "/admin/eventos", label: "Eventos", icon: "events" },
+    { href: "/admin/series", label: "Series", icon: "series" },
+    { href: "/admin/tags", label: "Etiquetas", icon: "tags" },
+    { href: "/admin/sedes", label: "Sedes", icon: "venues" },
+    { href: "/admin/comentarios", label: "Comentarios", icon: "comments", badge: badges.pendingComments },
+  ];
 
   return (
     <div className={styles.shell}>
+      <a href="#admin-content" className={styles.skipLink}>
+        Saltar al contenido principal
+      </a>
       <aside className={styles.sidebar}>
         <Link className={styles.brand} href="/admin" aria-label="Administración SIGUE">
-          <Image
-            src="/images/logo_siguenetwork.jpg"
-            alt="SIGUE Network"
-            width={54}
-            height={54}
-            priority
-          />
-          <span>
+          <Image src="/images/home-2026/logo-transparent.png" alt="" width={30} height={36} priority />
+          <div>
             <strong>SIGUE</strong>
-            <small>Administración</small>
-          </span>
+            <span>Administración</span>
+          </div>
         </Link>
 
-        <nav className={styles.nav} aria-label="Navegación administrativa">
-          {navigation.map(({ href, label, icon: Icon }) => (
-            <Link href={href} key={href}>
-              <Icon aria-hidden="true" size={19} />
-              <span>{label}</span>
-            </Link>
-          ))}
-        </nav>
+        <AdminNav items={items} />
 
         <div className={styles.sidebarFooter}>
-          <div className={styles.profile}>
-            <span className={styles.avatar} aria-hidden="true">
-              {(profile.full_name ?? profile.email ?? "A").charAt(0).toUpperCase()}
-            </span>
-            <span>
-              <strong>{profile.full_name || "Administrador"}</strong>
-              <small>{profile.email}</small>
-            </span>
-          </div>
+          <Link href="/dashboard" className={`${styles.footerButton} ${styles.footerButtonMuted}`}>
+            <LayoutDashboard size={16} aria-hidden="true" />
+            <span>Portal miembros</span>
+          </Link>
+          <Link href="/es" className={`${styles.footerButton} ${styles.footerButtonMuted}`}>
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Sitio público</span>
+          </Link>
           <form action={logout}>
-            <button type="submit">
-              <LogOut aria-hidden="true" size={18} />
-              Cerrar sesión
+            <button className={styles.footerButton} type="submit">
+              <LogOut size={16} aria-hidden="true" />
+              <span>Cerrar sesión</span>
             </button>
           </form>
         </div>
       </aside>
 
-      <main className={styles.main}>
-        <header className={styles.mobileHeader}>
-          <Link href="/admin">SIGUE Admin</Link>
-          <span>{profile.full_name || profile.email}</span>
+      <div className={styles.main}>
+        <header className={styles.topbar}>
+          <span className={styles.topbarContext}>
+            <span className={styles.topbarDot} aria-hidden="true" />
+            Consola SIGUE Network
+          </span>
+          <div className={styles.topbarUser}>
+            <span className={styles.avatar} aria-hidden="true">
+              {displayName.charAt(0).toUpperCase()}
+            </span>
+            <span className={styles.userMeta}>
+              <strong className={styles.userName}>{displayName}</strong>
+              {profile.full_name && profile.email ? (
+                <small className={styles.userEmail}>{profile.email}</small>
+              ) : null}
+            </span>
+          </div>
         </header>
-        {children}
-      </main>
+        <main id="admin-content" tabIndex={-1} className={styles.contentWrap}>
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { memberCopy } from "@/lib/members/copy";
 import { axisScores } from "@/lib/members/diagnostic";
 import { listMemberDirectory } from "@/lib/members/directory-queries";
 import { financeIndicators, yearSpending } from "@/lib/members/finance";
+import { formatDayMonth } from "@/lib/members/format";
 import { getMemberLocale } from "@/lib/members/locale";
 import { completeness, stepProgress, STEPS } from "@/lib/members/organization";
 import { organizationCopy } from "@/lib/members/organization-copy";
@@ -27,13 +28,6 @@ import { ProgressRing } from "./ProgressRing";
 export async function generateMetadata() {
   const copy = memberCopy(await getMemberLocale());
   return { title: `${copy.overview.title} | SIGUE Network` };
-}
-
-function formatDayMonth(iso: string, locale: "es" | "en", timezone: string) {
-  const date = new Date(iso);
-  const day = new Intl.DateTimeFormat(locale, { day: "2-digit", timeZone: timezone }).format(date);
-  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: timezone }).format(date).replace(".", "").toUpperCase();
-  return { day, month };
 }
 
 export default async function MemberOverviewPage() {

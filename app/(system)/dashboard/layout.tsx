@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, LogOut } from "lucide-react";
 
+import { PageViewTracker } from "@/app/components/analytics/PageViewTracker";
 import { requireUser } from "@/lib/auth/authorization";
 import { memberCopy } from "@/lib/members/copy";
 import { organizationCopy } from "@/lib/members/organization-copy";
@@ -41,6 +42,10 @@ export default async function MemberLayout({ children }: { children: React.React
 
   return (
     <div className={styles.layout} lang={locale}>
+      <a href="#member-content" className={styles.skipLink}>
+        {locale === "en" ? "Skip to main content" : "Saltar al contenido principal"}
+      </a>
+      <PageViewTracker />
       <aside className={styles.sidebar}>
         <div className={styles.brand}>
           <Image src="/images/home-2026/logo-transparent.png" alt="" width={30} height={36} />
@@ -76,7 +81,9 @@ export default async function MemberLayout({ children }: { children: React.React
           </span>
           <span className={styles.userName}>{name}</span>
         </header>
-        {children}
+        <div id="member-content" tabIndex={-1}>
+          {children}
+        </div>
       </div>
     </div>
   );

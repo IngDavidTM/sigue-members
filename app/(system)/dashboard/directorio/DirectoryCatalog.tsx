@@ -5,6 +5,7 @@ import { ExternalLink, Globe, Mail } from "lucide-react";
 
 import { memberCopy } from "@/lib/members/copy";
 import { filterDirectory, organizationInitials, resolveDirectoryAxis } from "@/lib/members/directory";
+import { safeHttpUrl, safeMailto } from "@/lib/members/format";
 import { CAUSES, ENTITY_TYPES, optionLabel } from "@/lib/members/organization";
 import { axisInfo, SIGUE_AXES, type MemberLocale } from "@/lib/members/recordings";
 import type { DirectoryOrganizationRow, SigueAxis } from "@/types/supabase";
@@ -194,8 +195,8 @@ export function DirectoryCatalog({
               <div>
                 <dt>{copy.directory.fields.contact}</dt>
                 <dd>
-                  {selected.contact_email ? (
-                    <a href={`mailto:${selected.contact_email}`} className={styles.textLink}>
+                  {safeMailto(selected.contact_email) ? (
+                    <a href={safeMailto(selected.contact_email)!} className={styles.textLink}>
                       <Mail size={15} aria-hidden="true" />
                       <span>
                         {selected.contact_name ? `${selected.contact_name} · ` : ""}
@@ -207,18 +208,18 @@ export function DirectoryCatalog({
                   )}
                 </dd>
               </div>
-              {selected.website || selected.social_url ? (
+              {safeHttpUrl(selected.website) || safeHttpUrl(selected.social_url) ? (
                 <div>
                   <dt>{copy.directory.fields.links}</dt>
                   <dd className={styles.tileFooter}>
-                    {selected.website ? (
-                      <a href={selected.website} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
+                    {safeHttpUrl(selected.website) ? (
+                      <a href={safeHttpUrl(selected.website)!} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
                         <Globe size={15} aria-hidden="true" />
                         <span>{copy.directory.fields.website}</span>
                       </a>
                     ) : null}
-                    {selected.social_url ? (
-                      <a href={selected.social_url} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
+                    {safeHttpUrl(selected.social_url) ? (
+                      <a href={safeHttpUrl(selected.social_url)!} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
                         <span>{copy.directory.fields.social}</span>
                         <ExternalLink size={14} aria-hidden="true" />
                       </a>

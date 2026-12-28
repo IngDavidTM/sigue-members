@@ -5,18 +5,12 @@ import Link from "next/link";
 import { ExternalLink, Video } from "lucide-react";
 
 import { memberCopy } from "@/lib/members/copy";
+import { formatDayMonth, safeHttpUrl } from "@/lib/members/format";
 import type { MemberUpcomingEvent } from "@/lib/members/queries";
 import type { MemberLocale } from "@/lib/members/recordings";
 
 import { DetailDialog } from "../DetailDialog";
 import styles from "../members.module.css";
-
-function formatDayMonth(iso: string, locale: MemberLocale, timezone: string) {
-  const date = new Date(iso);
-  const day = new Intl.DateTimeFormat(locale, { day: "2-digit", timeZone: timezone }).format(date);
-  const month = new Intl.DateTimeFormat(locale, { month: "short", timeZone: timezone }).format(date).replace(".", "").toUpperCase();
-  return { day, month };
-}
 
 function formatFullSchedule(event: MemberUpcomingEvent, locale: MemberLocale) {
   const start = new Date(event.startsAt);
@@ -83,14 +77,14 @@ export function AgendaList({
               <Link href={selected.publicPath} className={styles.outlineButton}>
                 {copy.agenda.publicPage}
               </Link>
-              {selected.virtualUrl ? (
-                <a href={selected.virtualUrl} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
+              {safeHttpUrl(selected.virtualUrl) ? (
+                <a href={safeHttpUrl(selected.virtualUrl)!} target="_blank" rel="noopener noreferrer" className={styles.outlineButton}>
                   <Video size={15} aria-hidden="true" />
                   <span>{copy.agenda.joinVirtual}</span>
                 </a>
               ) : null}
-              {selected.registrationUrl ? (
-                <a href={selected.registrationUrl} target="_blank" rel="noopener noreferrer" className={styles.primaryCta}>
+              {safeHttpUrl(selected.registrationUrl) ? (
+                <a href={safeHttpUrl(selected.registrationUrl)!} target="_blank" rel="noopener noreferrer" className={styles.primaryCta}>
                   <span>{copy.agenda.register}</span>
                   <ExternalLink size={15} aria-hidden="true" />
                 </a>
