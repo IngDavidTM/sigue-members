@@ -1,11 +1,11 @@
 .page {
-  --purple: #522078;
-  --lavender: #f0ecff;
-  --pink: #f50d4f;
+  --purple: var(--sigue-plum);
+  --lavender: var(--sigue-wash);
+  --pink: var(--sigue-pink);
   overflow: hidden;
-  color: #211826;
+  color: var(--sigue-ink);
   background: #fff;
-  font-family: var(--font-heebo), Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .hero {
@@ -26,7 +26,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgb(30 12 42 / 10%);
+  background: rgb(30 12 42 / 14%);
   content: '';
 }
 
@@ -36,7 +36,9 @@
   min-height: 300px;
   margin-left: max(24px, calc((100vw - 1120px) / 2));
   grid-template-columns: 112px 1fr;
-  background: rgb(245 13 79 / 80%);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgb(239 19 81 / 86%);
   box-shadow: 24px 24px 0 rgb(255 255 255 / 82%);
   color: #fff;
 }
@@ -45,7 +47,7 @@
   display: grid;
   align-items: center;
   padding: 18px;
-  background: rgb(69 16 242 / 88%);
+  background: rgb(90 24 141 / 92%);
   font-size: 15px;
   font-weight: 900;
   line-height: 1.15;
@@ -63,6 +65,7 @@
 .hero h1 {
   margin: 0 0 17px;
   color: #fff;
+  font-family: var(--sigue-font-display);
   font-size: clamp(36px, 4vw, 58px);
   font-weight: 900;
   letter-spacing: -.045em;
@@ -73,30 +76,32 @@
   max-width: 550px;
   margin-bottom: 25px;
   font-size: clamp(17px, 1.45vw, 21px);
-  line-height: 1.35;
+  line-height: 1.38;
 }
 
 .button {
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 10px 23px;
+  padding: 10px 24px;
   border: 2px solid #fff;
-  border-radius: 6px;
+  border-radius: var(--sigue-radius-control);
   background: var(--pink);
-  box-shadow: 0 0 0 1px var(--pink);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 24%);
   color: #fff;
-  font-size: 14px;
-  font-weight: 900;
+  font-family: var(--sigue-font-sans);
+  font-size: 0.95rem;
+  font-weight: 800;
   line-height: 1.15;
   text-align: center;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 
 .button:hover,
 .button:focus-visible {
-  box-shadow: 0 10px 25px rgb(82 32 120 / 22%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 
@@ -108,8 +113,9 @@
 .benefits > h2,
 .members > h2 {
   margin: 0 auto;
-  color: #201b24;
-  font-size: clamp(35px, 4vw, 54px);
+  color: var(--purple);
+  font-family: var(--sigue-font-display);
+  font-size: clamp(34px, 4vw, 52px);
   font-weight: 900;
   letter-spacing: -.045em;
   line-height: 1;

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Heart, Menu, X } from 'lucide-react';
+import { Heart, Menu, User, X } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import NavigationIcon from '@/app/components/site-2026/NavigationIcon';
 import {
@@ -141,9 +141,15 @@ export default function HomeMobileNavigation({
             </div>
           );
         })}
-        <Link className={styles.drawerDonate} href={`/${locale}/donacion`} onClick={closeMenu}>
-          <Heart aria-hidden="true" />{donateLabel}
-        </Link>
+        <div className={styles.drawerActions}>
+          <Link className={styles.drawerPortal} href="/dashboard" onClick={closeMenu}>
+            <User aria-hidden="true" />
+            {locale === 'es' ? 'Portal de miembros' : 'Member portal'}
+          </Link>
+          <Link className={styles.drawerDonate} href={`/${locale}/donacion`} onClick={closeMenu}>
+            <Heart aria-hidden="true" />{donateLabel}
+          </Link>
+        </div>
       </nav>
     </details>
   );

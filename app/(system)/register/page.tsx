@@ -1,15 +1,21 @@
+import { AuthShell } from "@/components/auth/AuthShell";
 import { RegisterForm } from "@/components/auth/RegisterForm/RegisterForm";
-import styles from "../login/page.module.css"; // Reuse the layout from login
 
 export const metadata = {
-    title: "Regístrate | SIGUE Network",
-    description: "Crea una nueva cuenta en SIGUE Network",
+  title: "Regístrate | SIGUE Network",
+  description: "Crea una nueva cuenta en SIGUE Network",
 };
 
 export default function RegisterPage() {
-    return (
-        <main className={styles.main}>
-            <RegisterForm />
-        </main>
-    );
+  return (
+    <AuthShell
+      headingId="register-heading"
+      eyebrow="Nueva cuenta · Red SIGUE"
+      title="Únete a"
+      accent="SIGUE Network"
+      subtitle="Crea tu cuenta para registrar tu organización, acceder a herramientas prácticas y conectar con la red."
+    >
+      <RegisterForm embedded />
+    </AuthShell>
+  );
 }

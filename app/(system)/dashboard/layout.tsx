@@ -47,20 +47,22 @@ export default async function MemberLayout({ children }: { children: React.React
       </a>
       <PageViewTracker />
       <aside className={styles.sidebar}>
-        <div className={styles.brand}>
-          <Image src="/images/home-2026/logo-transparent.png" alt="" width={30} height={36} />
+        <Link href="/dashboard" className={styles.brand} aria-label={`SIGUE ${copy.areaName}`}>
+          <span className={styles.brandLogoTile}>
+            <Image src="/images/home-2026/logo-transparent.png" alt="" width={28} height={34} priority />
+          </span>
           <div>
             <strong>SIGUE</strong>
             <span>{copy.areaName}</span>
           </div>
-        </div>
+        </Link>
         <MemberNav items={items} label={copy.areaName} />
         <div className={styles.sidebarFooter}>
           <Link href={`/${locale}`} className={`${styles.footerButton} ${styles.footerButtonMuted}`}>
             <ArrowLeft size={16} aria-hidden="true" />
             <span>{copy.publicSite}</span>
           </Link>
-          <form action={setMemberLocale}>
+          <form action={setMemberLocale} className={styles.mobileOnlyLocale}>
             <input type="hidden" name="locale" value={locale === "es" ? "en" : "es"} />
             <button className={styles.footerButton} type="submit" aria-label={`${copy.language}: ${copy.switchTo}`}>
               {copy.switchTo}
@@ -76,10 +78,42 @@ export default async function MemberLayout({ children }: { children: React.React
       </aside>
       <div className={styles.main}>
         <header className={styles.topbar}>
-          <span className={styles.avatar} aria-hidden="true">
-            {(name.charAt(0) || "U").toUpperCase()}
-          </span>
-          <span className={styles.userName}>{name}</span>
+          <div className={styles.topbarBrandPill}>
+            <span className={styles.topbarDot} aria-hidden="true" />
+            <span>SIGUE Network · {copy.areaName}</span>
+          </div>
+
+          <div className={styles.topbarRight}>
+            <div className={styles.localePill} role="group" aria-label={copy.language}>
+              <form action={setMemberLocale}>
+                <input type="hidden" name="locale" value="es" />
+                <button
+                  type="submit"
+                  className={locale === "es" ? styles.localePillActive : undefined}
+                  aria-pressed={locale === "es"}
+                >
+                  ES
+                </button>
+              </form>
+              <form action={setMemberLocale}>
+                <input type="hidden" name="locale" value="en" />
+                <button
+                  type="submit"
+                  className={locale === "en" ? styles.localePillActive : undefined}
+                  aria-pressed={locale === "en"}
+                >
+                  EN
+                </button>
+              </form>
+            </div>
+
+            <div className={styles.topbarUser}>
+              <span className={styles.avatar} aria-hidden="true">
+                {(name.charAt(0) || "U").toUpperCase()}
+              </span>
+              <span className={styles.userName}>{name}</span>
+            </div>
+          </div>
         </header>
         <div id="member-content" tabIndex={-1}>
           {children}

@@ -1,18 +1,18 @@
 .page {
-  --tracks-purple: #501f76;
-  --tracks-purple-dark: #3d155b;
-  --tracks-violet: #7210f1;
-  --tracks-lavender: #d7ccff;
-  --tracks-lavender-light: #ebe7ff;
-  --tracks-pink: #f40d4f;
+  --tracks-purple: var(--sigue-plum);
+  --tracks-purple-dark: var(--sigue-plum-deep);
+  --tracks-violet: var(--sigue-violet);
+  --tracks-lavender: var(--sigue-lavender-strong);
+  --tracks-lavender-light: var(--sigue-wash);
+  --tracks-pink: var(--sigue-pink);
   overflow: clip;
   color: var(--tracks-purple);
   background: #fff;
-  font-family: var(--font-heebo), Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .page :where(h1, h2, h3, strong) {
-  font-family: var(--font-roboto), Arial, sans-serif;
+  font-family: var(--sigue-font-display);
 }
 
 .hero {
@@ -33,8 +33,9 @@
   width: min(25rem, calc(100% - 3rem));
   aspect-ratio: 1;
   padding: 2rem;
+  border-radius: 16px;
   color: #fff;
-  background: rgb(80 31 118 / 78%);
+  background: rgb(80 31 118 / 86%);
   transform: translateY(-50%);
 }
 
@@ -44,6 +45,7 @@
   right: 2rem;
   width: 72%;
   height: 31%;
+  border-radius: 10px;
   background: rgb(255 255 255 / 32%);
 }
 
@@ -53,6 +55,7 @@
   left: calc(100% + 2.2rem);
   width: 31%;
   aspect-ratio: 1;
+  border-radius: 10px;
   background: rgb(180 27 161 / 65%);
 }
 
@@ -67,6 +70,7 @@
   margin: 0;
   font-size: clamp(2rem, 1rem + 2.2vw, 2.9rem);
   font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
@@ -106,6 +110,7 @@
 .introCopy h2 {
   font-size: clamp(1.75rem, 2.5vw, 2.65rem);
   font-weight: 900;
+  letter-spacing: -0.035em;
   line-height: 1.05;
 }
 
@@ -123,18 +128,21 @@
 
 .actionButton {
   display: inline-flex;
-  min-width: 10.5rem;
+  min-height: 48px;
+  min-width: 11rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0.8rem 1.25rem;
+  padding: 0.8rem 1.35rem;
   color: #fff;
   background: var(--tracks-pink);
-  border-radius: 6px;
-  box-shadow: 0 0 0 2px transparent;
-  font-size: 0.75rem;
+  border: 2px solid #fff;
+  border-radius: var(--sigue-radius-control);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 24%);
+  font-family: var(--sigue-font-sans);
+  font-size: 0.88rem;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.15;
   text-align: center;
   transition: box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
@@ -147,8 +155,8 @@
 
 .actionButton:hover,
 .actionButton:focus-visible {
-  background: #d80e46;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tracks-pink);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 

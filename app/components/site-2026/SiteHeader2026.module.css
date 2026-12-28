@@ -217,23 +217,64 @@ a.menuEntry:focus-visible {
   height: 14px;
 }
 
+.headerActions {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.55rem;
+  margin-left: auto;
+}
+
+.portalButton {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.55rem 0.95rem;
+  border: 1.5px solid var(--sigue-border-strong);
+  border-radius: var(--sigue-radius-control);
+  color: var(--sigue-plum);
+  background: #fff;
+  font-family: var(--sigue-font-sans);
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.portalButton svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.3;
+}
+
+.portalButton:hover,
+.portalButton:focus-visible {
+  border-color: var(--sigue-violet);
+  background: var(--sigue-subtle);
+  color: var(--sigue-violet);
+  transform: translateY(-1px);
+}
+
 .donateButton {
   display: inline-flex;
   flex: 0 0 auto;
   gap: 0.45rem;
   align-items: center;
-  margin-left: auto;
-  padding: 0.625rem 1.25rem;
-  border-radius: 0.625rem;
+  min-height: 40px;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--sigue-radius-control);
   color: #fff;
-  background: #ef1451;
-  font-family: var(--font-heebo), Arial, sans-serif;
-  font-size: 0.875rem;
+  background: var(--sigue-pink);
+  font-family: var(--sigue-font-sans);
+  font-size: 0.85rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   line-height: 1;
   text-transform: uppercase;
-  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .donateButton svg {
@@ -244,8 +285,8 @@ a.menuEntry:focus-visible {
 
 .donateButton:hover,
 .donateButton:focus-visible {
-  background: #d4104a;
-  box-shadow: 0 6px 18px rgb(239 20 81 / 32%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-1px);
 }
 
@@ -257,10 +298,10 @@ a.menuEntry:focus-visible {
   display: flex;
   gap: 0.15rem;
   padding: 0.28rem;
-  border: 1px solid rgb(81 33 123 / 16%);
+  border: 1px solid rgb(80 31 118 / 16%);
   border-radius: 999px;
   background: rgb(255 255 255 / 94%);
-  box-shadow: 0 12px 30px rgb(81 33 123 / 20%);
+  box-shadow: 0 12px 30px rgb(80 31 118 / 18%);
   backdrop-filter: blur(14px);
 }
 
@@ -268,9 +309,9 @@ a.menuEntry:focus-visible {
   min-width: 2.65rem;
   padding: 0.56rem 0.72rem;
   border-radius: 999px;
-  color: #51217b;
+  color: var(--sigue-plum);
   font-size: 0.78rem;
-  font-weight: 950;
+  font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1;
   text-align: center;
@@ -279,19 +320,19 @@ a.menuEntry:focus-visible {
 
 .localeToggle a:hover,
 .localeToggle a:focus-visible {
-  background: #f2efff;
+  background: var(--sigue-wash);
   transform: translateY(-1px);
 }
 
 .localeToggle a.localeActive {
   color: #fff;
-  background: #f40d4f;
-  box-shadow: 0 4px 10px rgb(244 13 79 / 24%);
+  background: var(--sigue-pink);
+  box-shadow: 0 4px 10px rgb(239 19 81 / 24%);
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .desktopNav,
-  .donateButton {
+  .headerActions {
     display: none;
   }
 
@@ -316,6 +357,7 @@ a.menuEntry:focus-visible {
   .navParent,
   .navDropdown,
   .chevron,
+  .portalButton,
   .donateButton,
   .localeToggle a {
     transition: none;
