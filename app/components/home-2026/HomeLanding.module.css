@@ -1,17 +1,17 @@
 .page {
-  --purple: #5a188d;
-  --purple-deep: #501f76;
+  --purple: var(--sigue-purple);
+  --purple-deep: var(--sigue-plum);
   --purple-bright: #6704b4;
-  --pink: #ef1451;
-  --pink-soft: #ff7dad;
-  --lavender: #ede0ff;
-  --lavender-strong: #d0c2ff;
-  --off-white: #fff9fc;
+  --pink: var(--sigue-pink);
+  --pink-soft: var(--sigue-pink-soft);
+  --lavender: var(--sigue-lavender);
+  --lavender-strong: var(--sigue-lavender-strong);
+  --off-white: var(--sigue-off-white);
   width: 100%;
   overflow: clip;
   background: #fff;
   color: var(--purple);
-  font-family: var(--font-heebo), Heebo, sans-serif;
+  font-family: var(--sigue-font-sans);
   line-height: 1.45;
 }
 
@@ -265,23 +265,23 @@
   align-items: center;
   justify-content: center;
   border: 3px solid #fff;
-  border-radius: 0.8rem;
+  border-radius: var(--sigue-radius-control);
   background: var(--pink);
-  box-shadow: 0 0 0 1px rgb(239 20 81 / 20%);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 22%);
   color: #fff;
-  padding: 0.65rem 1.3rem;
+  padding: 0.65rem 1.35rem;
   text-align: center;
   font-size: 1rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.15;
   transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .primaryButton:hover,
 .primaryButton:focus-visible {
-  background: #d70e47;
-  box-shadow: 0 10px 24px rgb(80 31 118 / 20%);
-  transform: translateY(-3px);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
+  transform: translateY(-2px);
 }
 
 .hero {

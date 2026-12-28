@@ -13,7 +13,7 @@ import { updatePassword } from "@/services/auth/reset-password";
 import styles from "./UpdatePasswordForm.module.css";
 import sharedStyles from "../AuthShared.module.css";
 
-export function UpdatePasswordForm() {
+export function UpdatePasswordForm({ embedded = false }: { embedded?: boolean }) {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [errorStr, setErrorStr] = useState<string | null>(null);
@@ -56,6 +56,72 @@ export function UpdatePasswordForm() {
         }
     }
 
+    const content = (
+        <>
+            <form action={handleUpdate} className={sharedStyles.form} noValidate>
+                <div className={sharedStyles.inputs}>
+                    <Input
+                        id="password"
+                        name="password"
+                        type={showPassword ? "text" : "password"}
+                        label="Nueva contraseña"
+                        placeholder="Ingresa tu nueva contraseña"
+                        required
+                        error={fieldErrors.password}
+                        value={password}
+                        onChange={(e) => {
+                            setPassword(e.target.value);
+                            if (fieldErrors.password) setFieldErrors(prev => ({ ...prev, password: "" }));
+                        }}
+                        icon={
+                            showPassword ? (
+                                <EyeOff size={20} className={styles.eyeIcon} />
+                            ) : (
+                                <Eye size={20} className={styles.eyeIcon} />
+                            )
+                        }
+                        onIconClick={() => setShowPassword(!showPassword)}
+                    />
+
+                    <Input
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        type={showConfirmPassword ? "text" : "password"}
+                        label="Confirmar contraseña"
+                        placeholder="Repite tu nueva contraseña"
+                        required
+                        error={fieldErrors.confirmPassword}
+                        value={confirmPassword}
+                        onChange={(e) => {
+                            setConfirmPassword(e.target.value);
+                            if (fieldErrors.confirmPassword) setFieldErrors(prev => ({ ...prev, confirmPassword: "" }));
+                        }}
+                        icon={
+                            showConfirmPassword ? (
+                                <EyeOff size={20} className={styles.eyeIcon} />
+                            ) : (
+                                <Eye size={20} className={styles.eyeIcon} />
+                            )
+                        }
+                        onIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    />
+                </div>
+
+                {errorStr && <p className={sharedStyles.errorMessage}>{errorStr}</p>}
+
+                <div className={sharedStyles.actions}>
+                    <UpdateSubmitButton />
+                </div>
+            </form>
+
+            <div className={sharedStyles.footerLinks}>
+                <Link href="/login" className={sharedStyles.link}>Volver a Iniciar sesión</Link>
+            </div>
+        </>
+    );
+
+    if (embedded) return content;
+
     return (
         <div className={sharedStyles.container}>
             <AuthBanner
@@ -63,68 +129,7 @@ export function UpdatePasswordForm() {
                 subtitle="Elige una contraseña segura"
                 iconNode={<ShieldCheck size={45} strokeWidth={2.5} />}
             />
-
-            <div className={sharedStyles.formContent}>
-                <form action={handleUpdate} className={sharedStyles.form} noValidate>
-                    <div className={sharedStyles.inputs}>
-                        <Input
-                            id="password"
-                            name="password"
-                            type={showPassword ? "text" : "password"}
-                            label="Nueva contraseña"
-                            placeholder="Ingresa tu nueva contraseña"
-                            required
-                            error={fieldErrors.password}
-                            value={password}
-                            onChange={(e) => {
-                                setPassword(e.target.value);
-                                if (fieldErrors.password) setFieldErrors(prev => ({ ...prev, password: "" }));
-                            }}
-                            icon={
-                                showPassword ? (
-                                    <EyeOff size={20} className={styles.eyeIcon} />
-                                ) : (
-                                    <Eye size={20} className={styles.eyeIcon} />
-                                )
-                            }
-                            onIconClick={() => setShowPassword(!showPassword)}
-                        />
-
-                        <Input
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            type={showConfirmPassword ? "text" : "password"}
-                            label="Confirmar contraseña"
-                            placeholder="Repite tu nueva contraseña"
-                            required
-                            error={fieldErrors.confirmPassword}
-                            value={confirmPassword}
-                            onChange={(e) => {
-                                setConfirmPassword(e.target.value);
-                                if (fieldErrors.confirmPassword) setFieldErrors(prev => ({ ...prev, confirmPassword: "" }));
-                            }}
-                            icon={
-                                showConfirmPassword ? (
-                                    <EyeOff size={20} className={styles.eyeIcon} />
-                                ) : (
-                                    <Eye size={20} className={styles.eyeIcon} />
-                                )
-                            }
-                            onIconClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        />
-                    </div>
-
-                    {errorStr && <p className={sharedStyles.errorMessage}>{errorStr}</p>}
-
-                    <div className={sharedStyles.actions}>
-                        <UpdateSubmitButton />
-                    </div>
-                </form>
-
-                <div className={sharedStyles.footerLinks}>
-                    <Link href="/login" className={sharedStyles.link}>Volver a Iniciar sesión</Link>
-                </div>
-            </div>
+            <div className={sharedStyles.formContent}>{content}</div>
         </div>
     );
 }

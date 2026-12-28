@@ -62,20 +62,35 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const copy = details[locale];
 
   return (
-    <article className="mx-auto max-w-4xl px-6 py-16 text-slate-800 md:py-24">
-      <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-violet-700">SIGUE Network</p>
-      <h1 className="mb-8 text-4xl font-bold text-slate-950 md:text-5xl">{copy.title}</h1>
-      <p className="mb-10 text-lg leading-8">{copy.intro}</p>
-      <div className="space-y-9">
-        {copy.sections.map(([heading, body]) => (
-          <section key={heading}>
-            <h2 className="mb-3 text-2xl font-bold text-slate-950">{heading}</h2>
-            <p className="leading-7">{body}</p>
-          </section>
-        ))}
-      </div>
-      <p className="mt-12 rounded-lg bg-violet-50 p-5 text-sm leading-6">{copy.updated}</p>
-      <Link className="mt-8 inline-block font-semibold text-violet-700 underline" href={`/${locale}`}>{copy.home}</Link>
-    </article>
+    <div className="bg-background-soft/50 px-6 py-14 md:py-20">
+      <article className="mx-auto max-w-4xl rounded-[20px] border border-[#e7def4] bg-white p-7 text-ink md:p-14">
+        <p className="mb-3 font-sans text-xs font-black tracking-[0.22em] uppercase text-primary">
+          SIGUE Network
+        </p>
+        <h1 className="mb-6 font-heading text-3xl font-black leading-[1.04] tracking-[-0.04em] text-secondary-deep md:text-5xl">
+          {copy.title}
+        </h1>
+        <p className="mb-10 text-lg leading-8 text-muted">{copy.intro}</p>
+        <div className="space-y-8">
+          {copy.sections.map(([heading, body]) => (
+            <section key={heading} className="border-t border-[#e7def4] pt-6 first:border-t-0 first:pt-0">
+              <h2 className="mb-2.5 font-heading text-xl font-black tracking-[-0.025em] text-secondary-deep md:text-2xl">
+                {heading}
+              </h2>
+              <p className="leading-7 text-ink">{body}</p>
+            </section>
+          ))}
+        </div>
+        <p className="mt-10 rounded-xl border border-[#e7def4] bg-background-soft p-5 text-sm leading-6 text-secondary-deep">
+          {copy.updated}
+        </p>
+        <Link
+          className="mt-8 inline-flex min-h-[46px] items-center justify-center rounded-xl bg-primary px-6 py-2.5 font-sans text-sm font-extrabold text-white transition-[background-color,transform,box-shadow] hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_10px_24px_rgb(80_31_118/20%)]"
+          href={`/${locale}`}
+        >
+          {copy.home}
+        </Link>
+      </article>
+    </div>
   );
 }

@@ -1,29 +1,31 @@
-/* ==== Consola de Administración SIGUE 2027 · Panel bento con superficies tonales ==== */
+/* ==== Consola de Administración SIGUE · Unificada con el diseño de la Página Principal ==== */
 .shell {
-  --ink: #4a154b;
-  --muted: #806392;
-  --line: #e7def4;
-  --line-strong: #d9cae7;
-  --plum: #502076;
-  --plum-deep: #3d1660;
-  --violet: #5d17eb;
-  --violet-dark: #4510f2;
-  --lavender: #e0caff;
-  --lavender-2: #cfc1ff;
-  --lilac: #a992f8;
-  --rose: #ef1351;
-  --rose-hover: #c4124c;
-  --rose-soft: #ffe5f2;
-  --wash: #f3edfd;
-  --subtle: #f8f4fd;
-  --r-tile: 20px;
-  --r-ctl: 12px;
-  --ease: cubic-bezier(0.22, 0.8, 0.27, 1);
+  --ink: var(--sigue-ink);
+  --muted: var(--sigue-muted);
+  --line: var(--sigue-border);
+  --line-strong: var(--sigue-border-strong);
+  --purple: var(--sigue-purple);
+  --plum: var(--sigue-plum);
+  --plum-deep: var(--sigue-plum-deep);
+  --violet: var(--sigue-violet);
+  --violet-dark: var(--sigue-violet-dark);
+  --lavender: var(--sigue-lavender);
+  --lavender-2: var(--sigue-lavender-strong);
+  --lilac: var(--sigue-lilac);
+  --rose: var(--sigue-pink);
+  --rose-hover: var(--sigue-pink-hover);
+  --rose-soft: var(--sigue-rose-soft);
+  --wash: var(--sigue-wash);
+  --subtle: var(--sigue-subtle);
+  --r-tile: var(--sigue-radius-card);
+  --r-ctl: var(--sigue-radius-control);
+  --ease: var(--sigue-ease);
 
   display: flex;
   min-height: 100dvh;
   background: var(--wash);
   color: var(--ink);
+  font-family: var(--sigue-font-sans);
   overflow-x: clip;
 }
 
@@ -36,7 +38,7 @@
   border-radius: 0 0 12px 0;
   background: var(--plum);
   color: #fff;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 
@@ -52,10 +54,10 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  width: 268px;
+  width: 272px;
   height: 100dvh;
   flex-shrink: 0;
-  background: var(--plum);
+  background: linear-gradient(180deg, var(--purple) 0%, var(--plum) 56%, var(--plum-deep) 100%);
   color: #fff;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -65,15 +67,26 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 20px 22px 18px;
+  gap: 13px;
+  padding: 18px 20px;
   border-bottom: 1px solid rgb(255 255 255 / 0.14);
   color: #fff;
   text-decoration: none;
 }
 
+.brandLogoTile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(31 8 51 / 22%);
+}
+
 .brand img {
-  width: 30px;
+  width: 26px;
   height: auto;
   display: block;
   flex-shrink: 0;
@@ -87,12 +100,13 @@
 
 .brand strong {
   color: #fff;
-  font-size: 1.14rem;
+  font-size: 1.18rem;
+  font-weight: 900;
   letter-spacing: 0.04em;
 }
 
 .brand span {
-  color: var(--lavender-2);
+  color: var(--lavender);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -118,10 +132,11 @@
 
 .navGroupLabel {
   padding: 4px 14px 4px;
-  color: var(--lilac);
+  color: var(--lavender-2);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .navItem {
@@ -139,12 +154,12 @@
 }
 
 .navItem svg {
-  color: var(--lilac);
+  color: var(--lavender-2);
   flex-shrink: 0;
 }
 
 .navItem:hover {
-  background: rgb(255 255 255 / 0.09);
+  background: rgb(255 255 255 / 0.11);
   color: #fff;
 }
 
@@ -152,10 +167,12 @@
 .navItemActive:hover {
   background: #fff;
   color: var(--plum);
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgb(31 8 51 / 20%);
 }
 
 .navItemActive svg {
-  color: var(--violet);
+  color: var(--rose);
 }
 
 .navLabel {
@@ -221,7 +238,7 @@
 }
 
 .footerButton:hover {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.12);
 }
 
 .footerButtonMuted {
@@ -229,7 +246,7 @@
   font-size: 0.84rem;
 }
 
-/* Main & Topbar ------------------------------------------------------ */
+/* Main & Topbar (matching SiteHeader2026 & MemberLayout 68px bar) ---- */
 .main {
   display: flex;
   flex: 1;
@@ -238,30 +255,37 @@
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 60px;
+  min-height: 68px;
   padding: 0 32px;
   border-bottom: 1px solid var(--line);
-  background: var(--wash);
+  background: rgb(255 255 255 / 0.96);
+  backdrop-filter: blur(12px);
 }
 
 .topbarContext {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--muted);
-  font-size: 0.84rem;
-  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--plum);
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
 .topbarDot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--violet);
+  background: var(--rose);
 }
 
 .topbarUser {
@@ -275,14 +299,14 @@
 .avatar {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--violet);
+  background: var(--purple);
   color: #fff;
   font-size: 0.9rem;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .userMeta {
@@ -293,9 +317,9 @@
 
 .userName {
   overflow: hidden;
-  color: var(--ink);
+  color: var(--plum);
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

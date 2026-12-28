@@ -1,67 +1,81 @@
 .container {
-    width: 100%;
-    margin: 0;
-    padding: 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .formContent {
-    width: 100%;
-    max-width: var(--auth-max-width);
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    padding-bottom: 2rem;
+  width: 100%;
+  max-width: var(--auth-max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
 }
 
 .form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
 }
 
 .inputs {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .errorMessage {
-    color: var(--color-error);
-    font-size: 0.875rem;
-    text-align: center;
-    margin: 0;
-    background-color: rgba(239, 68, 68, 0.1);
-    padding: 0.5rem;
-    border-radius: 4px;
+  margin: 0;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid #f5b8ca;
+  border-radius: var(--sigue-radius-control);
+  background-color: var(--sigue-rose-soft);
+  color: #9c0733;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .successMessage {
-    color: #10b981;
-    font-size: 0.875rem;
-    text-align: center;
-    margin: 0;
-    background-color: rgba(16, 185, 129, 0.1);
-    padding: 0.5rem;
-    border-radius: 4px;
+  margin: 0;
+  padding: 0.72rem 0.9rem;
+  border: 1px solid #b8e7cf;
+  border-radius: var(--sigue-radius-control);
+  background-color: #dcf7e9;
+  color: #14643d;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-align: center;
 }
 
 .actions {
-    margin-top: 1rem;
-    margin-bottom: 1.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .footerLinks {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 16px;
+  padding-top: 6px;
 }
 
 .link {
-    font-size: 0.9rem;
-    font-style: italic;
-    font-weight: 700;
-    color: #551b8c;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--sigue-plum);
+  text-decoration: none;
+  transition: color 150ms ease;
 }
 
 .link:hover {
-    color: var(--color-primary);
+  color: var(--sigue-pink);
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--sigue-pink);
+  outline-offset: 2px;
+  border-radius: 4px;
 }

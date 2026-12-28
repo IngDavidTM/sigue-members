@@ -16,7 +16,7 @@ import sharedStyles from "../AuthShared.module.css";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function RegisterForm() {
+export function RegisterForm({ embedded = false }: { embedded?: boolean }) {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [errorStr, setErrorStr] = useState<string | null>(null);
@@ -87,17 +87,9 @@ export function RegisterForm() {
         await loginWithGoogle();
     }
 
-    return (
-        <div className={sharedStyles.container}>
-            <AuthBanner
-                title="Registro"
-                subtitle="Bienvenido a SIGUE Network"
-                iconNode={<User size={50} strokeWidth={2.5} />}
-                iconShape="circle"
-            />
-
-            <div className={sharedStyles.formContent}>
-                <form action={handleRegister} className={sharedStyles.form} noValidate>
+    const content = (
+        <>
+            <form action={handleRegister} className={sharedStyles.form} noValidate>
 
                     <div className={styles.rowInputs}>
                         <Input
@@ -239,7 +231,20 @@ export function RegisterForm() {
                 <div className={sharedStyles.footerLinks}>
                     <Link href="/login" className={sharedStyles.link}>¿Ya tienes una cuenta?</Link>
                 </div>
-            </div>
+        </>
+    );
+
+    if (embedded) return content;
+
+    return (
+        <div className={sharedStyles.container}>
+            <AuthBanner
+                title="Registro"
+                subtitle="Bienvenido a SIGUE Network"
+                iconNode={<User size={50} strokeWidth={2.5} />}
+                iconShape="circle"
+            />
+            <div className={sharedStyles.formContent}>{content}</div>
         </div>
     );
 }

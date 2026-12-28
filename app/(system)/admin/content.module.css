@@ -11,6 +11,8 @@
   flex-wrap: wrap;
   gap: 14px 20px;
   margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sigue-border);
 }
 
 .headerActions {
@@ -22,68 +24,71 @@
 
 .eyebrow {
   display: block;
-  margin: 0 0 4px;
-  color: #5d17eb;
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
+  margin: 0 0 6px;
+  color: var(--sigue-pink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .pageHeader h1 {
-  margin: 2px 0 6px;
-  color: #502076;
-  font-family: var(--font-heading);
-  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  margin: 2px 0 8px;
+  color: var(--sigue-plum);
+  font-family: var(--sigue-font-display);
+  font-size: var(--sigue-h1-app);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 
 .pageHeader p {
   max-width: 66ch;
   margin: 0;
-  color: #806392;
+  color: var(--sigue-muted);
   font-size: 0.96rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .primaryLink,
 .secondaryLink {
   flex: 0 0 auto;
-  min-height: 42px;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 9px 18px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: var(--sigue-radius-control);
+  font-size: 0.92rem;
+  font-weight: 800;
   text-decoration: none;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .primaryLink {
   border: 0;
-  background: #ef1351;
+  background: var(--sigue-pink);
   color: #fff;
 }
 
 .primaryLink:hover {
-  background: #c4124c;
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
+  transform: translateY(-2px);
 }
 
 .secondaryLink {
-  border: 1px solid #d9cae7;
+  border: 1.5px solid var(--sigue-border-strong);
   background: #fff;
-  color: #502076;
+  color: var(--sigue-plum);
 }
 
 .secondaryLink:hover {
-  border-color: #5d17eb;
-  background: #f8f4fd;
-  color: #5d17eb;
+  border-color: var(--sigue-violet);
+  background: var(--sigue-subtle);
+  color: var(--sigue-violet);
+  transform: translateY(-1px);
 }
 
 .primaryLink:focus-visible,

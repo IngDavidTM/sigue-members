@@ -14,6 +14,8 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--sigue-border);
 }
 
 .headerText {
@@ -21,28 +23,30 @@
 }
 
 .eyebrow {
-  margin: 0 0 4px;
-  color: #5d17eb;
-  font-size: 0.86rem;
-  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--sigue-pink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .header h1 {
-  margin: 2px 0 6px;
-  color: #502076;
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  margin: 2px 0 8px;
+  color: var(--sigue-plum);
+  font-family: var(--sigue-font-display);
+  font-size: var(--sigue-h1-app);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 
 .header p:not(.eyebrow) {
   max-width: 64ch;
   margin: 0;
-  color: #806392;
+  color: var(--sigue-muted);
   font-size: 0.96rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .headerControls {
@@ -57,7 +61,7 @@
   align-items: center;
   gap: 4px;
   padding: 4px;
-  border: 1px solid #e7def4;
+  border: 1px solid var(--sigue-border);
   border-radius: 14px;
   background: #fff;
 }
@@ -65,21 +69,21 @@
 .windowTab {
   padding: 7px 13px;
   border-radius: 10px;
-  color: #806392;
+  color: var(--sigue-muted);
   font-size: 0.84rem;
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .windowTab:hover {
-  color: #502076;
-  background: #f8f4fd;
+  color: var(--sigue-plum);
+  background: var(--sigue-subtle);
 }
 
 .windowTabActive,
 .windowTabActive:hover {
-  background: #502076;
+  background: var(--sigue-plum);
   color: #fff;
 }
 
@@ -89,36 +93,39 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 42px;
-  padding: 9px 18px;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--sigue-radius-control);
+  font-size: 0.92rem;
+  font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .primaryBtn {
   border: 0;
-  background: #ef1351;
+  background: var(--sigue-pink);
   color: #fff;
 }
 
 .primaryBtn:hover {
-  background: #c4124c;
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
+  transform: translateY(-2px);
 }
 
 .outlineBtn {
-  border: 1px solid #d9cae7;
+  border: 1.5px solid var(--sigue-border-strong);
   background: #fff;
-  color: #502076;
+  color: var(--sigue-plum);
 }
 
 .outlineBtn:hover {
-  border-color: #5d17eb;
-  background: #f8f4fd;
-  color: #5d17eb;
+  border-color: var(--sigue-violet);
+  background: var(--sigue-subtle);
+  color: var(--sigue-violet);
+  transform: translateY(-1px);
 }
 
 .primaryBtn:focus-visible,

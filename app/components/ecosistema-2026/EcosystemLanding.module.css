@@ -1,15 +1,15 @@
 .page {
-  --purple: #551d84;
+  --purple: var(--sigue-plum);
   --purple-soft: #6c59ad;
-  --pink: #f20d4f;
+  --pink: var(--sigue-pink);
   --pink-soft: #ee7eab;
-  --lavender: #e9e4ff;
-  --lavender-card: #e6e0fb;
+  --lavender: var(--sigue-lavender);
+  --lavender-card: var(--sigue-wash);
   width: 100%;
   overflow: clip;
   background: #fff;
   color: var(--purple);
-  font-family: var(--font-heebo), Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   line-height: 1.35;
 }
 
@@ -36,7 +36,7 @@
 .eyebrowLight {
   font-size: clamp(.76rem, 1.25vw, 1rem);
   font-weight: 900;
-  letter-spacing: .48em;
+  letter-spacing: .32em;
 }
 
 .eyebrow { color: var(--pink); }
@@ -47,19 +47,21 @@
 .resourceCard > a,
 .finalCards a {
   display: inline-flex;
-  min-height: 2.85rem;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   border: 2px solid #fff;
-  border-radius: .65rem;
+  border-radius: var(--sigue-radius-control);
   background: var(--pink);
-  box-shadow: 0 0 0 1px var(--pink);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 24%);
   color: #fff;
-  padding: .55rem 1.45rem;
-  font-weight: 850;
-  line-height: 1.05;
+  padding: .65rem 1.45rem;
+  font-family: var(--sigue-font-sans);
+  font-size: .95rem;
+  font-weight: 800;
+  line-height: 1.15;
   text-align: center;
-  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 .primaryButton:hover,
@@ -70,8 +72,8 @@
 .resourceCard > a:focus-visible,
 .finalCards a:hover,
 .finalCards a:focus-visible {
-  background: #d80947;
-  box-shadow: 0 8px 22px rgb(80 31 118 / 20%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 
@@ -112,16 +114,17 @@
 
 .hero h1 strong {
   color: var(--purple);
-  font-family: var(--font-roboto), Arial, sans-serif;
-  font-size: clamp(3rem, 5.2vw, 4.65rem);
+  font-family: var(--sigue-font-display);
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
   font-weight: 900;
+  letter-spacing: -0.045em;
   line-height: .98;
 }
 
 .hero h1 em {
   color: #fff;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(2.7rem, 4.9vw, 4.35rem);
+  font-family: var(--sigue-font-serif);
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
   font-weight: 700;
   line-height: 1.05;
 }

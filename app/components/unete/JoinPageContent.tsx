@@ -328,20 +328,20 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
             className="flex items-center px-6 py-12 md:px-16 md:py-16 lg:px-20"
           >
             <div>
-              <p className="max-w-3xl font-heading text-xl leading-snug text-black md:text-2xl">
+              <p className="max-w-3xl font-heading text-xl leading-snug text-ink md:text-2xl">
                 {t('ready.description')}
               </p>
               <a
                 href={interestFormUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex min-w-[190px] flex-col items-center rounded-md bg-primary px-6 py-4 font-heading text-lg font-black leading-none text-white transition-transform duration-300 hover:-translate-y-1 hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
+                className="mt-8 inline-flex min-h-[52px] min-w-[200px] flex-col items-center justify-center rounded-xl border-2 border-white bg-primary px-6 py-3 font-heading text-base font-black leading-tight text-white shadow-[0_0_0_1px_rgb(239_19_81/24%)] transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_10px_24px_rgb(80_31_118/20%)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary"
               >
                 <span>{t('ready.buttonLine1')}</span>
                 <span>{t('ready.buttonLine2')}</span>
               </a>
               {interestFormAvailable ? <p className="mt-5 text-base text-primary">
-                <Link className="font-bold underline underline-offset-4" href="#voluntariado-interes">
+                <Link className="font-extrabold underline underline-offset-4 hover:text-secondary-deep" href="#voluntariado-interes">
                   {locale === 'es' ? '¿Quieres saber más antes de postularte? Déjanos tus datos.' : 'Want to learn more before applying? Leave us your details.'}
                 </Link>
               </p> : null}
@@ -350,15 +350,15 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
         </div>
       </section>
 
-      <section className="bg-[#f3f3f3] px-6 py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="bg-background-soft px-6 py-16 md:py-24">
+        <div className="mx-auto grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {supportItems.map((item, index) => {
             const card = (
-              <article className="group relative flex h-[270px] flex-col justify-center bg-white px-7 py-8 shadow-[0_8px_25px_rgba(0,0,0,0.03)] transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(82,32,120,0.12)]">
-                <h2 className="max-w-[260px] font-heading text-3xl font-black leading-tight text-[#222]">
+              <article className="group relative flex h-[270px] flex-col justify-center rounded-[20px] border border-[#e7def4] bg-white px-7 py-8 transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#d0c2ff] hover:shadow-[0_14px_32px_rgb(80_31_118/12%)]">
+                <h2 className="max-w-[260px] font-heading text-2xl font-black leading-tight tracking-[-0.03em] text-secondary-deep md:text-3xl">
                   {t(`support.cards.${item.key}.title`)}
                 </h2>
-                <p className="mt-14 max-w-[260px] font-heading text-lg font-bold leading-snug text-[#222]">
+                <p className="mt-10 max-w-[260px] font-sans text-base font-semibold leading-snug text-muted md:text-lg">
                   {t(`support.cards.${item.key}.description`)}
                 </p>
                 <ArrowUpRight className="absolute bottom-6 right-6 text-primary transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" aria-hidden="true" />
@@ -380,7 +380,7 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
 
       <section className="bg-white px-6 py-20 md:py-28">
         <Reveal variant="fade-up">
-          <h2 className="text-center font-heading text-3xl font-black text-black md:text-4xl">
+          <h2 className="text-center font-heading text-3xl font-black tracking-[-0.04em] text-secondary-deep md:text-5xl">
             {t('faq.title')}
           </h2>
         </Reveal>
@@ -392,13 +392,13 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
 
             return (
               <Reveal key={key} variant="fade-up" delay={Math.min(index * 0.04, 0.2)}>
-                <div className="overflow-hidden bg-[#f4f4f4]">
+                <div className="overflow-hidden rounded-2xl border border-[#e7def4] bg-[#f8f4fd]">
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenFaq(isOpen ? null : key)}
-                    className="flex w-full items-center gap-5 px-5 py-4 text-left font-heading text-base font-black text-black transition-colors hover:bg-[#ece8f7] md:px-7 md:text-lg"
+                    className="flex w-full items-center gap-5 px-5 py-4 text-left font-heading text-base font-black text-secondary-deep transition-colors hover:bg-[#ede0ff] md:px-7 md:text-lg"
                   >
                     <span
                       className={`text-2xl font-light text-primary transition-transform duration-300 ${
@@ -417,7 +417,7 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="px-14 pb-5 font-sans text-base leading-relaxed text-[#4b4b4b] md:px-[72px]">
+                      <p className="px-14 pb-5 font-sans text-base leading-relaxed text-ink md:px-[72px]">
                         {t(`faq.items.${key}.answer`)}
                       </p>
                     </div>
@@ -431,12 +431,12 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
 
       <section className="bg-background-soft px-6 py-24 text-center md:py-32">
         <Reveal variant="scale">
-          <h2 className="font-heading text-3xl font-black text-black md:text-4xl">
+          <h2 className="font-heading text-3xl font-black tracking-[-0.04em] text-secondary-deep md:text-5xl">
             {t('closing.title')}
           </h2>
           <Link
             href={`/${locale}/contacto`}
-            className="mt-7 inline-flex min-h-12 items-center justify-center rounded-md border-2 border-white bg-primary px-7 py-3 font-heading text-sm font-black text-white shadow-[0_0_0_1px_#f50d4f] transition-transform hover:-translate-y-1"
+            className="mt-8 inline-flex min-h-[48px] items-center justify-center rounded-xl border-2 border-white bg-primary px-7 py-3 font-sans text-base font-extrabold text-white shadow-[0_0_0_1px_rgb(239_19_81/24%)] transition-[background-color,transform,box-shadow] hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_10px_24px_rgb(80_31_118/20%)]"
           >
             {t('closing.cta')}
           </Link>

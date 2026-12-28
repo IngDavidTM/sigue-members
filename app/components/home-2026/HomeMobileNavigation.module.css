@@ -20,7 +20,7 @@
   display: block;
 }
 
-@media (max-width: 1060px) {
+@media (max-width: 1120px) {
   .mobileMenu {
     display: block;
     flex: 0 0 auto;
@@ -33,10 +33,10 @@
     width: 46px;
     height: 46px;
     place-items: center;
-    border-radius: 0.55rem;
-    border: 1px solid #e8e0f0;
-    color: #501f76;
-    background: #f8f6ff;
+    border-radius: var(--sigue-radius-control);
+    border: 1px solid var(--sigue-border);
+    color: var(--sigue-plum);
+    background: var(--sigue-subtle);
     cursor: pointer;
     list-style: none;
     transition: background-color 160ms ease;
@@ -44,7 +44,7 @@
 
   .mobileMenu summary:hover,
   .mobileMenu summary:focus-visible {
-    background: #f5f2ff;
+    background: var(--sigue-wash);
   }
 
   .mobileMenu summary::-webkit-details-marker {
@@ -61,7 +61,7 @@
     flex-direction: column;
     overflow-y: auto;
     padding: 0.75rem 1.25rem 2rem;
-    border-top: 1px solid #e8e0f0;
+    border-top: 1px solid var(--sigue-border);
     background: #fff;
     box-shadow: 0 18px 30px rgb(80 31 118 / 16%);
   }
@@ -70,15 +70,15 @@
     display: block;
     padding: 0.75rem;
     border-radius: 0.625rem;
-    color: #1a0830;
+    color: var(--sigue-ink);
     font-size: 0.94rem;
-    font-weight: 750;
+    font-weight: 800;
   }
 
   .homeLink:hover,
   .homeLink:focus-visible {
-    color: #501f76;
-    background: #f5f2ff;
+    color: var(--sigue-plum);
+    background: var(--sigue-wash);
   }
 
   .drawerGroup {
@@ -89,15 +89,15 @@
   .drawerGroup > p {
     margin: 0.25rem 0 0;
     padding: 1rem 0.75rem 0.375rem;
-    color: #7a6090;
-    font-size: 0.7rem;
+    color: var(--sigue-muted);
+    font-size: 0.72rem;
     font-weight: 900;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .drawerGroup > p.drawerSectionAccent {
-    color: #ef1451;
+    color: var(--sigue-pink);
   }
 
   .drawerLink {
@@ -106,14 +106,14 @@
     align-items: center;
     padding: 0.625rem 0.75rem;
     border-radius: 0.625rem;
-    color: #1a0830;
+    color: var(--sigue-ink);
     transition: color 140ms ease, background-color 140ms ease;
   }
 
   a.drawerLink:hover,
   a.drawerLink:focus-visible {
-    color: #501f76;
-    background: #f5f2ff;
+    color: var(--sigue-plum);
+    background: var(--sigue-wash);
   }
 
   .drawerLinkDisabled {
@@ -127,7 +127,7 @@
     width: 28px;
     height: 28px;
     place-items: center;
-    border-radius: 0.375rem;
+    border-radius: 0.45rem;
     color: #fff;
   }
 
@@ -150,7 +150,7 @@
   }
 
   .entryText small {
-    color: #7a6090;
+    color: var(--sigue-muted);
     font-size: 0.75rem;
     font-weight: 500;
     line-height: 1.25;
@@ -159,13 +159,39 @@
   .drawerTopLink {
     margin: 0.25rem 0.75rem;
     padding: 0.55rem 0.75rem;
-    border-radius: 0.55rem;
-    color: #501f76;
-    background: #f5f2ff;
+    border-radius: 0.6rem;
+    color: var(--sigue-plum);
+    background: var(--sigue-wash);
     font-size: 0.76rem;
     font-weight: 850;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+  }
+
+  .drawerActions {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .drawerPortal {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--sigue-border-strong);
+    border-radius: var(--sigue-radius-control);
+    color: var(--sigue-plum);
+    background: #fff;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .drawerPortal svg {
+    width: 16px;
+    height: 16px;
   }
 
   .drawerDonate {
@@ -173,12 +199,12 @@
     gap: 0.5rem;
     align-items: center;
     justify-content: center;
-    margin-top: 1rem;
-    padding: 0.875rem;
-    border-radius: 0.625rem;
+    min-height: 46px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--sigue-radius-control);
     color: #fff;
-    background: #ef1451;
-    font-size: 0.9375rem;
+    background: var(--sigue-pink);
+    font-size: 0.92rem;
     font-weight: 800;
     letter-spacing: 0.04em;
     text-transform: uppercase;

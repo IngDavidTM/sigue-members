@@ -1,17 +1,17 @@
 .page {
-  --cumbre-ink: #51217b;
+  --cumbre-ink: var(--sigue-plum);
   --cumbre-purple: #6b53ae;
-  --cumbre-deep: #4d2073;
-  --cumbre-pink: #f40d4f;
-  --cumbre-blush: #fff3f9;
-  --cumbre-lilac: #f2efff;
-  --cumbre-border: #c9bce8;
+  --cumbre-deep: var(--sigue-plum-deep);
+  --cumbre-pink: var(--sigue-pink);
+  --cumbre-blush: var(--sigue-off-white);
+  --cumbre-lilac: var(--sigue-wash);
+  --cumbre-border: var(--sigue-border-strong);
   width: 100%;
   overflow: hidden;
   scroll-behavior: smooth;
   color: var(--cumbre-ink);
   background: #fff;
-  font-family: var(--font-heebo), 'Heebo', sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .page *,
@@ -138,11 +138,12 @@
   align-items: center;
   min-height: 48px;
   padding: 0.75rem 1.45rem;
-  border-radius: 0.55rem;
+  border-radius: var(--sigue-radius-control);
   background: var(--cumbre-pink);
   color: #fff !important;
-  font-weight: 900;
-  line-height: 1.1;
+  font-family: var(--sigue-font-sans);
+  font-weight: 800;
+  line-height: 1.15;
   text-align: center;
   transition:
     transform 180ms ease,
@@ -153,7 +154,8 @@
 .headerCta:hover,
 .primaryButton:hover,
 .lightButton:hover {
-  box-shadow: 0 12px 25px rgb(244 13 79 / 24%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 
@@ -180,7 +182,7 @@
   margin: 0 0 1.1rem;
   font-size: clamp(0.95rem, 1.6vw, 1.18rem);
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   animation: cumbre-enter-up 620ms 80ms both;
 }
@@ -189,11 +191,11 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  font-family: var(--font-roboto), 'Roboto', sans-serif;
-  font-size: clamp(4.1rem, 8.2vw, 7.25rem);
-  font-weight: 950;
-  letter-spacing: -0.055em;
-  line-height: 0.82;
+  font-family: var(--sigue-font-display);
+  font-size: clamp(3.6rem, 7.6vw, 6.5rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.86;
   text-transform: uppercase;
   animation: cumbre-enter-up 760ms 160ms both;
 }
