@@ -2,13 +2,24 @@ import type { RecordingMaterial, SigueAxis } from "@/types/supabase";
 
 export type MemberLocale = "es" | "en";
 
-export const SIGUE_AXES: ReadonlyArray<{ id: SigueAxis; letter: string; es: string; en: string }> = [
-  { id: "servir", letter: "S", es: "Servir", en: "Serve" },
-  { id: "impactar", letter: "I", es: "Impactar", en: "Impact" },
-  { id: "guiar", letter: "G", es: "Guiar", en: "Guide" },
-  { id: "unir", letter: "U", es: "Unir fuerzas", en: "Join forces" },
-  { id: "equipar", letter: "E", es: "Equipar para expandir", en: "Equip to expand" },
+export const SIGUE_AXES: ReadonlyArray<{
+  id: SigueAxis;
+  letter: string;
+  es: string;
+  en: string;
+  color: string;
+  tint: string;
+}> = [
+  { id: "servir", letter: "S", es: "Servir", en: "Serve", color: "#ef1351", tint: "#ffe5f2" },
+  { id: "impactar", letter: "I", es: "Impactar", en: "Impact", color: "#5d17eb", tint: "#ece4ff" },
+  { id: "guiar", letter: "G", es: "Guiar", en: "Guide", color: "#502076", tint: "#efe6f6" },
+  { id: "unir", letter: "U", es: "Unir fuerzas", en: "Join forces", color: "#b41ba1", tint: "#f9e1f5" },
+  { id: "equipar", letter: "E", es: "Equipar para expandir", en: "Equip to expand", color: "#806392", tint: "#f1ecf4" },
 ];
+
+export function axisInfo(axis: SigueAxis | null | undefined) {
+  return SIGUE_AXES.find((item) => item.id === axis) ?? null;
+}
 
 export function isSigueAxis(value: unknown): value is SigueAxis {
   return SIGUE_AXES.some((axis) => axis.id === value);

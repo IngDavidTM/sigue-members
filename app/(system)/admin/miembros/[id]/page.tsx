@@ -80,6 +80,7 @@ export default async function AdminOrganizationPage({ params, searchParams }: Pr
     [f.income_mix, income || null],
     [f.expenses, org.expense_programs_pct === null ? null : `Programas ${org.expense_programs_pct}% · Administración ${org.expense_admin_pct ?? 0}% · Recaudación ${org.expense_fundraising_pct ?? 0}%`],
     [f.has_financial_statements, yesNo(org.has_financial_statements)], [f.has_external_audit, yesNo(org.has_external_audit)],
+    ["Directorio de miembros", org.directory_visible ? (org.directory_show_contact ? "Visible (con contacto)" : "Visible (sin contacto)") : "Oculto"],
   ];
 
   return <div className={styles.page}>

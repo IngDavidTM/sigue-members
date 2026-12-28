@@ -237,6 +237,11 @@ export type OrganizationRow = {
   expense_fundraising_pct: number | null;
   has_financial_statements: boolean | null;
   has_external_audit: boolean | null;
+  directory_visible?: boolean;
+  directory_axis?: SigueAxis | null;
+  directory_summary?: string | null;
+  directory_collaboration?: string | null;
+  directory_show_contact?: boolean;
   status: OrganizationStatus;
   data_consent_at: string | null;
   submitted_at: string | null;
@@ -246,6 +251,25 @@ export type OrganizationRow = {
   created_by: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type DirectoryOrganizationRow = {
+  id: string;
+  name: string;
+  entity_type: string | null;
+  country: string | null;
+  city: string | null;
+  website: string | null;
+  social_url: string | null;
+  mission: string | null;
+  causes: string[];
+  populations: string | null;
+  regions: string | null;
+  directory_axis: SigueAxis | null;
+  directory_summary: string | null;
+  directory_collaboration: string | null;
+  contact_name: string | null;
+  contact_email: string | null;
 };
 
 export type OrganizationEditableFields = Partial<Omit<OrganizationRow,
@@ -763,6 +787,7 @@ export interface Database {
       review_organization: { Args: { p_organization_id: string; p_status: OrganizationStatus; p_message: string | null }; Returns: undefined };
       create_organization_invitation: { Args: { p_organization_id: string; p_email: string; p_role: OrganizationRole }; Returns: string };
       accept_organization_invitation: { Args: { p_token: string }; Returns: string };
+      list_member_directory: { Args: Record<PropertyKey, never>; Returns: DirectoryOrganizationRow[] };
       save_event_content: {
         Args: { p_id: string | null; p_record: Json; p_translations: Json; p_expected_updated_at: string | null; p_access: Json };
         Returns: string;
