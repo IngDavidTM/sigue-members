@@ -275,7 +275,7 @@ export default function ConoceLanding({ locale }: { locale: ConoceLocale }) {
             </div>
           </div>
           <div className={styles.whyBand}>
-            <Image src="/images/home-2026/logo-transparent.png" alt="" width={90} height={108} />
+            <Image src="/images/home-2026/logo-transparent.png" alt="" width={90} height={108} aria-hidden="true" />
             <div><h3>{c.heart.why}</h3><p>{c.heart.whyBody}</p></div>
           </div>
           <div className={styles.valuesSection}>

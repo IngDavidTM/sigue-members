@@ -33,10 +33,12 @@ const content = {
         ['Sostenibilidad y escala', 'Implementamos modelos de gestión y estrategias para asegurar sostenibilidad y crecimiento de proyectos.'],
       ],
       cta: 'Contáctanos hoy mismo para saber cómo SIGUE Consulting puede potenciar tu organización',
+      founderAlt: 'Sandra Prieto, fundadora de SIGUE Network, sentada al aire libre frente al agua',
     },
     audience: {
       titleBefore: '¿Para quién es',
       titleAfter: 'Consulting?',
+      communityAlt: 'Líderes de organizaciones dialogando en una mesa de trabajo de SIGUE Network',
       body: 'En SIGUE Consulting, trabajamos con organizaciones que buscan fortalecer su impacto, mejorar su sostenibilidad y escalar su transformación en las comunidades que sirven.',
       statements: [
         'Si lideras una ONG o un proyecto social, te ayudamos a estructurar, financiar y fortalecer tu labor usando los cinco ejes de nuestro Método SIGUE™.',
@@ -121,10 +123,12 @@ const content = {
         ['Sustainability and scale', 'Management models that support sustainable growth.'],
       ],
       cta: 'Contact us to discover how we can strengthen your organization',
+      founderAlt: 'Sandra Prieto, founder of SIGUE Network, sitting outdoors by the water',
     },
     audience: {
       titleBefore: 'Who is',
       titleAfter: 'Consulting for?',
+      communityAlt: 'Organization leaders talking around a workshop table at a SIGUE Network gathering',
       body: 'We work with organizations seeking to strengthen their impact, improve sustainability, and scale transformation in the communities they serve.',
       statements: [
         'If you lead an NGO or social project, we help you structure, fund, and strengthen your work through the five areas of the SIGUE Method™.',
@@ -179,11 +183,11 @@ export default function ConsultingLanding({ locale, newsletterForm }: { locale: 
 
       <section className={styles.intro} aria-labelledby="consulting-intro-title">
         <div className={styles.introLead}>
-          <div className={styles.introImage}><Image src={images.founder} alt="" fill unoptimized sizes="42vw" /></div>
+          <div className={styles.introImage}><Image src={images.founder} alt={c.intro.founderAlt} fill unoptimized sizes="42vw" /></div>
           <h2 id="consulting-intro-title">{c.intro.title}</h2>
         </div>
         <div className={styles.introBody}>
-          <div className={styles.mapImage}><Image src={images.map} alt="" fill unoptimized sizes="35vw" /></div>
+          <div className={styles.mapImage}><Image src={images.map} alt="" fill unoptimized sizes="35vw" aria-hidden="true" /></div>
           <p>{c.intro.body}</p>
         </div>
         <div className={styles.benefits}>
@@ -196,7 +200,7 @@ export default function ConsultingLanding({ locale, newsletterForm }: { locale: 
       <section className={styles.audience} aria-labelledby="consulting-audience-title">
         <div className={styles.audienceHero}>
           <span aria-hidden="true" />
-          <div className={styles.audienceImage}><Image src={images.community} alt="" fill unoptimized sizes="30vw" /></div>
+          <div className={styles.audienceImage}><Image src={images.community} alt={c.audience.communityAlt} fill unoptimized sizes="30vw" /></div>
           <h2 id="consulting-audience-title"><span>{c.audience.titleBefore}</span><strong>SIGUE</strong><span>{c.audience.titleAfter}</span></h2>
         </div>
         <div className={styles.audienceIntro}><p>{c.audience.body}</p><div aria-hidden="true" /></div>
