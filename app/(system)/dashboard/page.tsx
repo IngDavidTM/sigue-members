@@ -113,10 +113,36 @@ export default async function MemberOverviewPage() {
             className={styles.bentoHeroImage}
           />
           <div className={styles.bentoHeroScrim} aria-hidden="true" />
+          <span className={styles.bentoHeroAccent} aria-hidden="true" />
           <div className={styles.bentoHeroBody}>
             <p className={styles.eyebrow}>{copy.overview.eyebrow}</p>
             <h1>{greetingName ? copy.overview.welcome(greetingName) : copy.overview.welcomeFallback}</h1>
+            <p className={styles.bentoHeroTagline}>
+              {locale === "en"
+                ? "Connecting and strengthening organizations that transform communities."
+                : "Conectamos y fortalecemos organizaciones que transforman comunidades."}
+            </p>
             <p>{copy.overview.intro}</p>
+            <div className={styles.bentoHeroActions}>
+              <Link
+                href={latest ? "/dashboard/recursos" : "/dashboard/diagnostico"}
+                className={styles.heroPrimaryBtn}
+              >
+                {latest ? copy.overview.libraryCta : copy.overview.diagnosticCta}
+              </Link>
+              <div className={styles.heroAxisStrip} aria-label="SIGUE Scale-Up">
+                {SIGUE_AXES.map((axis) => (
+                  <span
+                    key={axis.id}
+                    className={styles.heroAxisDot}
+                    style={{ "--axis": axis.color } as CSSProperties}
+                    title={axis[locale]}
+                  >
+                    {axis.letter}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 

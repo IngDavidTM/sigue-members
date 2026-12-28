@@ -63,7 +63,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </a>
       <aside className={styles.sidebar}>
         <Link className={styles.brand} href="/admin" aria-label="Administración SIGUE">
-          <Image src="/images/home-2026/logo-transparent.png" alt="" width={30} height={36} priority />
+          <span className={styles.brandLogoTile}>
+            <Image src="/images/home-2026/logo-transparent.png" alt="" width={28} height={34} priority />
+          </span>
           <div>
             <strong>SIGUE</strong>
             <span>Administración</span>

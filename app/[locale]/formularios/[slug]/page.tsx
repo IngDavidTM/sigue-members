@@ -21,7 +21,7 @@ export default async function PublicDynamicFormPage({ params }: { params: Promis
   if (!locale) notFound();
   const data = await getPublishedDynamicForm(slug);
   if (!data) notFound();
-  return <main style={{ minHeight: "70vh", padding: "clamp(40px, 7vw, 90px) 20px", display: "grid", placeItems: "start center", background: "#fbf8fd" }}>
+  return <main style={{ minHeight: "70vh", padding: "clamp(40px, 7vw, 90px) 20px", display: "grid", placeItems: "start center", background: "var(--sigue-wash)" }}>
     <DynamicForm {...data} locale={locale} sourcePath={`/${locale}/formularios/${slug}`} />
   </main>;
 }

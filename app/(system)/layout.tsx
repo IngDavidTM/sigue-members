@@ -7,7 +7,7 @@ export const metadata = siteMetadata;
 export default function SystemLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={`${heebo.variable} ${roboto.variable}`}>
-      <body>{children}</body>
+      <body className="min-h-screen antialiased font-sans">{children}</body>
     </html>
   );
 }

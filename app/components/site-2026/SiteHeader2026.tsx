@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ChevronDown, Heart } from 'lucide-react';
+import { ArrowRight, ChevronDown, Heart, User } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import HomeMobileNavigation from '@/app/components/home-2026/HomeMobileNavigation';
 import NavigationIcon from './NavigationIcon';
@@ -239,9 +239,15 @@ export default function SiteHeader2026({
             })}
           </nav>
 
-          <NavigationLink locale={locale} href="/donacion" className={styles.donateButton} onClick={closeDropdown}>
-            <Heart aria-hidden="true" />{navigation.donate}
-          </NavigationLink>
+          <div className={styles.headerActions}>
+            <Link href="/dashboard" className={styles.portalButton} onClick={closeDropdown}>
+              <User aria-hidden="true" />
+              {locale === 'es' ? 'Miembros' : 'Members'}
+            </Link>
+            <NavigationLink locale={locale} href="/donacion" className={styles.donateButton} onClick={closeDropdown}>
+              <Heart aria-hidden="true" />{navigation.donate}
+            </NavigationLink>
+          </div>
 
           <HomeMobileNavigation
             items={navigation.items}

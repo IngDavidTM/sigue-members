@@ -1,8 +1,8 @@
 .footer {
   padding: 6.5rem max(2rem, calc((100vw - 1110px) / 2)) 2.8rem;
   color: #fff;
-  background: #451a68;
-  font-family: var(--font-heebo), Arial, sans-serif;
+  background: var(--sigue-plum-deep);
+  font-family: var(--sigue-font-sans);
 }
 
 .footerGrid {
@@ -12,7 +12,7 @@
 }
 
 .footerGrid strong {
-  font-family: var(--font-roboto), Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: 1rem;
   font-weight: 900;
 }

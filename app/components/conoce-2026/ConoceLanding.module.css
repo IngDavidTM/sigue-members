@@ -1,20 +1,20 @@
 .page {
-  --purple: #51217b;
-  --purple-deep: #451a68;
+  --purple: var(--sigue-plum);
+  --purple-deep: var(--sigue-plum-deep);
   --purple-mid: #6955a7;
   --purple-light: #9c87e8;
-  --lavender: #f0e9ff;
-  --lavender-strong: #d5c9fc;
-  --pink: #f40d4f;
-  --pink-soft: #f386ae;
+  --lavender: var(--sigue-lavender);
+  --lavender-strong: var(--sigue-lavender-strong);
+  --pink: var(--sigue-pink);
+  --pink-soft: var(--sigue-pink-soft);
   overflow: clip;
   background: #fff;
   color: var(--purple);
-  font-family: var(--font-heebo), Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .page :where(h1, h2, h3, h4, strong) {
-  font-family: var(--font-roboto), Arial, sans-serif;
+  font-family: var(--sigue-font-display);
 }
 
 .page :where(section[id], div[id]) {
@@ -51,17 +51,17 @@
 .eyebrow {
   color: var(--pink);
   font-size: clamp(0.78rem, 1.3vw, 1rem);
-  font-weight: 950;
-  letter-spacing: 0.36em;
+  font-weight: 900;
+  letter-spacing: 0.3em;
   line-height: 1.35;
   text-transform: uppercase;
 }
 
 .displayTitle {
   color: var(--purple);
-  font-size: clamp(2.7rem, 5.4vw, 5rem);
-  font-weight: 950;
-  letter-spacing: -0.05em;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.045em;
   line-height: 0.98;
 }
 
@@ -73,34 +73,33 @@
 .resources h2 em {
   display: inline-block;
   color: var(--pink);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--sigue-font-serif);
   font-weight: 700;
 }
 
 .actionLink {
   display: inline-flex;
-  min-height: 52px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 3px solid #fff;
-  border-radius: 0.7rem;
+  border: 2px solid #fff;
+  border-radius: var(--sigue-radius-control);
   background: var(--pink);
-  box-shadow: 0 0 0 1px rgb(244 13 79 / 22%);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 24%);
   color: #fff;
-  padding: 0.7rem 1.35rem;
+  padding: 0.7rem 1.4rem;
   font-size: 0.96rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.15;
   text-align: center;
-  text-transform: uppercase;
   transition: box-shadow 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 
 .actionLink:hover,
 .actionLink:focus-visible {
-  background: #d80d47;
-  box-shadow: 0 12px 26px rgb(81 33 123 / 22%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 

@@ -54,27 +54,31 @@ export default async function ContactoPage({ params }: { params: Promise<{ local
 
       <section className="bg-white px-6 py-16 md:py-20 lg:py-24">
         <Reveal variant="fade-up" className="mx-auto max-w-6xl">
-          <h2 className="font-heading text-3xl font-black text-black md:text-4xl">
+          <p className="mb-2 font-sans text-xs font-black tracking-[0.22em] uppercase text-primary">
+            SIGUE Network
+          </p>
+          <h2 className="font-heading text-3xl font-black tracking-[-0.04em] text-secondary-deep md:text-5xl">
             {t('details.title')}
           </h2>
 
-          <div className="mt-14 space-y-7 font-sans text-lg text-black md:text-xl">
+          <div className="mt-10 space-y-5 font-sans text-lg text-ink md:text-xl">
             <p>
-              <strong>{t('details.emailLabel')}</strong>{' '}
+              <strong className="font-extrabold text-secondary-deep">{t('details.emailLabel')}</strong>{' '}
               <a
                 href="mailto:info@siguenetwork.org"
-                className="font-bold text-primary transition-colors hover:text-secondary"
+                className="font-extrabold text-primary transition-colors hover:text-secondary"
               >
                 info@siguenetwork.org
               </a>
             </p>
             <p>
-              <strong>{t('details.addressLabel')}</strong> {t('details.address')}
+              <strong className="font-extrabold text-secondary-deep">{t('details.addressLabel')}</strong>{' '}
+              {t('details.address')}
             </p>
           </div>
 
-          <SocialLinks className="mt-14" />
-          {contactForm ? <div className="mt-14"><DynamicForm {...contactForm} locale={locale} sourcePath={`/${locale}/contacto`} /></div> : null}
+          <SocialLinks className="mt-10" />
+          {contactForm ? <div className="mt-12"><DynamicForm {...contactForm} locale={locale} sourcePath={`/${locale}/contacto`} /></div> : null}
         </Reveal>
       </section>
     </main>

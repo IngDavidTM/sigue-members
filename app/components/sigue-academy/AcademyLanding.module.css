@@ -1,10 +1,11 @@
 .page {
-  --academy-purple: #522078;
-  --academy-pink: #f50d4f;
-  --academy-lavender: #eee8ff;
+  --academy-purple: var(--sigue-plum);
+  --academy-pink: var(--sigue-pink);
+  --academy-lavender: var(--sigue-lavender);
   overflow: hidden;
   background: #fff;
   color: var(--academy-purple);
+  font-family: var(--sigue-font-sans);
 }
 
 .button {
@@ -13,29 +14,31 @@
   align-items: center;
   justify-content: center;
   border: 2px solid #fff;
-  border-radius: 8px;
-  padding: 11px 25px;
+  border-radius: var(--sigue-radius-control);
+  padding: 10px 24px;
   background: var(--academy-pink);
-  box-shadow: 0 0 0 1px var(--academy-pink);
+  box-shadow: 0 0 0 1px rgb(239 19 81 / 24%);
   color: #fff;
-  font-size: 14px;
+  font-family: var(--sigue-font-sans);
+  font-size: 0.95rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1.15;
   text-align: center;
-  transition: transform .2s ease, box-shadow .2s ease;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
 }
 
 .button:hover,
 .button:focus-visible {
-  box-shadow: 0 8px 25px rgb(245 13 79 / 24%);
+  background: var(--sigue-pink-hover);
+  box-shadow: var(--sigue-shadow-cta);
   transform: translateY(-2px);
 }
 
 .eyebrow {
   color: var(--academy-pink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 900;
-  letter-spacing: .32em;
+  letter-spacing: .28em;
 }
 
 .hero {
@@ -58,24 +61,26 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: rgb(237 231 255 / 79%);
+  background: rgb(237 224 255 / 78%);
   content: '';
 }
 
 .heroPanel {
   width: min(850px, 100%);
-  padding: clamp(50px, 7vw, 88px);
-  border: 11px solid rgb(255 255 255 / 82%);
-  background: rgb(255 255 255 / 78%);
-  box-shadow: 30px 30px 0 rgb(245 13 79 / 85%);
+  padding: clamp(46px, 6.5vw, 82px);
+  border: 10px solid rgb(255 255 255 / 88%);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 26px 26px 0 rgb(239 19 81 / 85%);
   text-align: center;
 }
 
 .hero h1 {
-  margin: 24px auto 22px;
+  margin: 20px auto 22px;
   color: var(--academy-purple);
-  font-size: clamp(40px, 5vw, 70px);
-  font-weight: 800;
+  font-family: var(--sigue-font-display);
+  font-size: clamp(38px, 5vw, 66px);
+  font-weight: 900;
   letter-spacing: -.045em;
   line-height: .98;
 }
