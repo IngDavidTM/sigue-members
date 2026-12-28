@@ -1,16 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+import { csvCell } from "@/lib/analytics/leads";
 import { getAuthenticatedProfile } from "@/lib/auth/authorization";
 import { createClient } from "@/lib/supabase/server";
 import type { DynamicFormSubmissionRow } from "@/types/supabase";
-
-function csv(value: unknown) {
-  const raw = String(value ?? "");
-  // Prefix values a spreadsheet would treat as a formula (also after spaces).
-  const safe = /^\s*[=+\-@|\t\r]/.test(raw) ? `'${raw}` : raw;
-  return `"${safe.replaceAll('"', '""')}"`;
-}
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const profile = await getAuthenticatedProfile();
@@ -33,7 +27,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   }
   const header = ["id", "fecha", "estado", "idioma", "origen", ...fields.data.map((field) => field.label_es), "notas"];
   const rows = submissions.map((item) => { const answers = item.answers && !Array.isArray(item.answers) && typeof item.answers === "object" ? item.answers : {}; return [item.id, item.created_at, item.status, item.locale, item.source_path ?? "", ...fields.data.map((field) => { const answer = answers[field.field_key]; return Array.isArray(answer) ? answer.join(" | ") : answer ?? ""; }), item.admin_notes ?? ""]; });
-  const body = [header, ...rows].map((row) => row.map(csv).join(",")).join("\r\n");
+  const body = [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
   return new NextResponse(`\uFEFF${body}`, {
     headers: {
       "content-type": "text/csv; charset=utf-8",

@@ -500,6 +500,21 @@ export type DynamicFormSubmissionAttemptRow = {
   created_at: string;
 };
 
+export type SitePageViewRow = {
+  id: number;
+  viewed_at: string;
+  path: string;
+  locale: ContentLocale | null;
+  referrer_host: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  device_type: 'desktop' | 'mobile' | 'tablet';
+  country: string | null;
+  visitor_hash: string;
+  is_member: boolean;
+};
+
 export interface Database {
   public: {
     Tables: {
@@ -762,6 +777,7 @@ export interface Database {
         request_fingerprint: string;
         created_at?: string;
       }>;
+      site_page_views: TableDefinition<SitePageViewRow, never, never>;
     };
     Views: {
       approved_blog_comments: {
@@ -815,6 +831,21 @@ export interface Database {
       save_dynamic_form: {
         Args: { p_id: string | null; p_record: Json; p_fields: Json; p_expected_updated_at: string | null };
         Returns: string;
+      };
+      record_page_view: {
+        Args: {
+          p_path: string;
+          p_locale: string | null;
+          p_referrer_host: string | null;
+          p_utm_source: string | null;
+          p_utm_medium: string | null;
+          p_utm_campaign: string | null;
+          p_device_type: string;
+          p_country: string | null;
+          p_visitor_hash: string;
+          p_is_member?: boolean;
+        };
+        Returns: boolean;
       };
     };
     Enums: {

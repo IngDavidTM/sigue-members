@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import Header from '@/app/components/layout/header';
 import Footer from '@/app/components/layout/footer';
+import { PageViewTracker } from '@/app/components/analytics/PageViewTracker';
 import { heebo, roboto } from '@/lib/fonts';
 import { openGraphDefaults } from '@/lib/seo';
 import { siteMetadata } from '@/lib/site-metadata';
@@ -54,6 +55,7 @@ export default async function LocaleLayout({
       <body>
         <div className="min-h-screen flex flex-col antialiased font-sans">
           <NextIntlClientProvider messages={messages}>
+            <PageViewTracker />
             <Header />
             <main className="flex-1">{children}</main>
             <Footer />

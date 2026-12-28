@@ -14,6 +14,7 @@ test("las páginas prerenderizadas evitan Proxy sin perder rutas antiguas ni pri
     "/es/eventos",
     "/en/politica-de-privacidad",
     "/api/public/forms/novedades",
+    "/api/public/track",
   ]) {
     assert.equal(unstable_doesMiddlewareMatch({ config, url: path }), false, path);
   }
