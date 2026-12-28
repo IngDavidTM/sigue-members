@@ -204,7 +204,7 @@
 }
 
 .heroCtaBody {
-  font-size: 0.82em;
+  font-size: max(0.82em, 0.75rem);
   font-weight: 800;
   line-height: 1.15;
   text-transform: none;
