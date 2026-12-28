@@ -39,8 +39,17 @@ export async function submitDynamicForm(
   if (String(formData.get("website") ?? "")) return { success: true };
   if (locale !== "es" && locale !== "en") return { message: "Invalid language." };
 
-  const fingerprintSecret = process.env.FORM_RATE_LIMIT_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!fingerprintSecret) return { message: locale === "es" ? "El formulario no está disponible temporalmente." : "The form is temporarily unavailable." };
+  const dedicatedSecret = process.env.FORM_RATE_LIMIT_SECRET;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!dedicatedSecret && !serviceKey) {
+    return { message: locale === "es" ? "El formulario no está disponible temporalmente." : "The form is temporarily unavailable." };
+  }
+  if (!dedicatedSecret) {
+    console.warn("FORM_RATE_LIMIT_SECRET is not configured; using a domain-separated fallback key.");
+  }
+  const fingerprintSecret = dedicatedSecret
+    ? dedicatedSecret
+    : createHmac("sha256", serviceKey!).update("sigue:form-rate-limit:v1").digest();
   // Rate-limit by client IP only. On Vercel, x-real-ip / x-vercel-forwarded-for
   // are set by the platform and cannot be spoofed by the visitor; the first
   // x-forwarded-for entry and the User-Agent can, so they are not used.

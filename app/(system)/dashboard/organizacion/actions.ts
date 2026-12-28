@@ -82,7 +82,8 @@ export async function submitOrganization(_state: MemberFormState, formData: Form
 async function sendInvitationEmail(to: string, organizationName: string, link: string, locale: "es" | "en") {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return false;
-  const subject = locale === "en" ? `Invitation to ${organizationName} on SIGUE Network` : `Invitación a ${organizationName} en SIGUE Network`;
+  const safeOrgName = organizationName.replace(/[\r\n\u0000-\u001f]+/g, " ").trim().slice(0, 160);
+  const subject = locale === "en" ? `Invitation to ${safeOrgName} on SIGUE Network` : `Invitación a ${safeOrgName} en SIGUE Network`;
   const body = locale === "en"
     ? `You have been invited to join ${organizationName} in the SIGUE Network member area.\n\nCreate your account or sign in with this email, then open:\n${link}\n\nThe link works once and expires in 14 days.`
     : `Te invitaron a unirte a ${organizationName} en el área de miembros de SIGUE Network.\n\nCrea tu cuenta o inicia sesión con este correo y abre:\n${link}\n\nEl enlace funciona una sola vez y vence en 14 días.`;

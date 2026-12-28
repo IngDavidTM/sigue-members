@@ -55,7 +55,7 @@ export default async function MiembrosSiguePage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <MembershipLanding locale={locale} interestFormAvailable={Boolean(interestForm)} />
       {interestForm ? <LeadCaptureSection id="membresia-interes" form={interestForm} locale={locale} sourcePath={`/${locale}/miembros-sigue`} /> : null}
     </>

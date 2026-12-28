@@ -34,5 +34,12 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
   const header = ["id", "fecha", "estado", "idioma", "origen", ...fields.data.map((field) => field.label_es), "notas"];
   const rows = submissions.map((item) => { const answers = item.answers && !Array.isArray(item.answers) && typeof item.answers === "object" ? item.answers : {}; return [item.id, item.created_at, item.status, item.locale, item.source_path ?? "", ...fields.data.map((field) => { const answer = answers[field.field_key]; return Array.isArray(answer) ? answer.join(" | ") : answer ?? ""; }), item.admin_notes ?? ""]; });
   const body = [header, ...rows].map((row) => row.map(csv).join(",")).join("\r\n");
-  return new NextResponse(`\uFEFF${body}`, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${form.data.slug}-respuestas.csv"`, "cache-control": "private, no-store" } });
+  return new NextResponse(`\uFEFF${body}`, {
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="${form.data.slug}-respuestas.csv"`,
+      "cache-control": "private, no-store",
+      "x-content-type-options": "nosniff",
+    },
+  });
 }
