@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import styles from './AuthBanner.module.css';
 
 interface AuthBannerProps {
@@ -17,7 +18,7 @@ export function AuthBanner({ iconUrl, iconNode, title, subtitle, iconShape = 'sq
                 <div className={styles.contentWrapper}>
                     <div className={styles.iconBox}>
                         {iconUrl ? (
-                            <img src={iconUrl} alt="Icon" className={styles.imageIcon} />
+                            <Image src={iconUrl} alt="" width={90} height={90} unoptimized className={styles.imageIcon} aria-hidden="true" />
                         ) : (
                             <div className={`${styles.iconInner} ${iconShape === 'circle' ? styles.iconInnerCircle : ''}`}>
                                 {iconNode}

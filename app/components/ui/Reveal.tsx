@@ -1,7 +1,7 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import type { MotionStyle, TargetAndTransition } from 'framer-motion';
 
 export type RevealVariant =
@@ -42,6 +42,16 @@ export default function Reveal({
   className,
   style,
 }: RevealProps) {
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return (
+      <div data-reveal className={className} style={style}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
       data-reveal

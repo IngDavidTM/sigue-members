@@ -206,7 +206,7 @@ export default function JoinPageContent({ interestFormAvailable = false }: { int
             >
               <article className="flex flex-col items-center gap-2 text-center sm:flex-row sm:items-center sm:gap-5 sm:text-left">
                 <div className="relative aspect-square w-[164px] shrink-0 sm:w-[120px] md:w-[142px]">
-                  <Image src={area.image} alt="" fill sizes="142px" className="object-contain" />
+                  <Image src={area.image} alt="" fill sizes="142px" className="object-contain" aria-hidden="true" />
                 </div>
                 <h3 className="max-w-[190px] font-heading text-sm font-black leading-[0.95] text-[#7016c7] sm:text-xl">
                   {t(`areas.items.${area.key}`)}

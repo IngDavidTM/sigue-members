@@ -196,7 +196,7 @@ export function RegisterForm() {
                         <label className={styles.checkboxLabel}>
                             <input type="checkbox" name="terms" required className={styles.checkbox} />
                             <span className={styles.termsText}>
-                                Acepto la <Link href="/es/politica-de-privacidad" target="_blank">política de privacidad</Link>
+                                Acepto la <Link href="/es/politica-de-privacidad" target="_blank" rel="noopener noreferrer">política de privacidad</Link>
                             </span>
                         </label>
                     </div>

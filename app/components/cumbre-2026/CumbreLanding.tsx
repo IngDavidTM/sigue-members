@@ -285,6 +285,7 @@ function HeartMark({ small = false }: { small?: boolean }) {
       width={small ? 64 : 112}
       height={small ? 64 : 112}
       className={small ? styles.heartSmall : styles.heart}
+      aria-hidden="true"
       unoptimized
     />
   );
@@ -456,7 +457,7 @@ export default function CumbreLanding({ locale = 'es', partnershipForm }: { loca
               <div className={styles.faithPractices}>
                 {faithPractices.map(([icon, practice]) => (
                   <span key={icon}>
-                    <Image src={`${asset}/${icon}`} alt="" width={72} height={72} unoptimized />
+                    <Image src={`${asset}/${icon}`} alt="" width={72} height={72} aria-hidden="true" unoptimized />
                     {localized(practice)}
                   </span>
                 ))}
@@ -483,7 +484,7 @@ export default function CumbreLanding({ locale = 'es', partnershipForm }: { loca
             <div className={styles.sigueContent}>
               <p className={styles.eyebrow}>{text('¿Quiénes somos?', 'Who are we?')}</p>
               <div className={styles.sigueStatement}>
-                <Image src={`${asset}/logo-sigue.png`} alt="" width={62} height={74} unoptimized />
+                <Image src={`${asset}/logo-sigue.png`} alt="" width={62} height={74} aria-hidden="true" unoptimized />
                 <h2>{text('Transformamos comunidades fortaleciendo y conectando a quienes las sirven.', 'We transform communities by strengthening and connecting those who serve them.')}</h2>
               </div>
               <p>
@@ -496,23 +497,27 @@ export default function CumbreLanding({ locale = 'es', partnershipForm }: { loca
                 {[
                   [
                     'sigue-consulting.png',
+                    'SIGUE Consulting',
                     text('Acompañamiento estratégico para organizaciones y proyectos de impacto.', 'Strategic guidance for organizations and impact projects.'),
                   ],
                   [
                     'sigue-academy.png',
+                    'SIGUE Academy',
                     text('Formación práctica para fortalecer organizaciones y ampliar su impacto.', 'Practical training to strengthen organizations and expand their impact.'),
                   ],
                   [
                     'sigue-hub.png',
+                    'SIGUE Hub',
                     text('Comunidad, conexiones y oportunidades para ampliar tu impacto.', 'Community, connections, and opportunities to expand your impact.'),
                   ],
                   [
                     'sigue-fellows.png',
+                    'SIGUE Fellows',
                     text('Aceleración para líderes y organizaciones que están listas para crecer.', 'Acceleration for leaders and organizations ready to grow.'),
                   ],
-                ].map(([image, copy]) => (
+                ].map(([image, name, copy]) => (
                   <article key={image}>
-                    <Image src={`${asset}/${image}`} alt="" width={116} height={94} unoptimized />
+                    <Image src={`${asset}/${image}`} alt={name} width={116} height={94} unoptimized />
                     <p>{copy}</p>
                   </article>
                 ))}
@@ -835,6 +840,7 @@ export default function CumbreLanding({ locale = 'es', partnershipForm }: { loca
                     width={68}
                     height={68}
                     className={styles.includedIcon}
+                    aria-hidden="true"
                     unoptimized
                   />
                   {localized(item)}
