@@ -2,35 +2,15 @@
     color: var(--color-input-placeholder);
 }
 
-.optionsRow {
-    display: flex;
-    align-items: center;
-}
-
-.checkboxLabel {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--color-text-dark);
-    cursor: pointer;
-}
-
-.checkbox {
-    width: 1.2rem;
-    height: 1.2rem;
-    accent-color: var(--color-primary);
-    border-color: var(--color-primary);
-    cursor: pointer;
-    border-radius: 4px;
+.embedded {
+    width: 100%;
 }
 
 .divider {
     display: flex;
     align-items: center;
     text-align: center;
-    margin: 1.5rem 0;
+    margin: 1.25rem 0;
     color: var(--color-input-placeholder);
     font-size: 0.875rem;
     font-weight: 600;
@@ -46,5 +26,5 @@
 }
 
 .googleAction {
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }

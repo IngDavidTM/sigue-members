@@ -156,3 +156,30 @@ export async function acceptInvitation(_state: MemberFormState, formData: FormDa
   refresh();
   redirect("/dashboard/organizacion?joined=1");
 }
+
+export async function saveDirectorySettings(_state: MemberFormState, formData: FormData): Promise<MemberFormState> {
+  await requireUser();
+  const text = await copy();
+  const mine = await getMyOrganization();
+  if (!mine.available || !mine.organization) redirect("/dashboard/organizacion");
+  if (!canEdit(mine.role)) return { error: text.errors.readOnly };
+
+  const { parseDirectorySettings } = await import("@/lib/members/directory");
+  const { isMissingColumn } = await import("@/lib/supabase/errors");
+  const { data, errors } = parseDirectorySettings(formData);
+  if (errors || !data) {
+    const fieldErrors = Object.fromEntries(
+      Object.entries(errors ?? {}).map(([field, code]) => [field, [text.errors[code as keyof typeof text.errors] as string ?? text.errors.generic]]),
+    );
+    return { error: text.errors.generic, fieldErrors };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.from("organizations").update(data).eq("id", mine.organization.id);
+  if (isMissingColumn(error)) return { error: text.pendingMigration };
+  if (error) return { error: text.errors.database };
+
+  refresh();
+  revalidatePath("/dashboard/directorio");
+  redirect("/dashboard/organizacion?directory=1#directorio");
+}
