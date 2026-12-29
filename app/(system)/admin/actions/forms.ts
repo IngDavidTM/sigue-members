@@ -43,7 +43,7 @@ function revalidateEmbeddedForms() {
 }
 
 export async function saveDynamicForm(_state: AdminActionState, formData: FormData): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("forms.manage");
   const parsed = formSchema.safeParse(Object.fromEntries([
     "id", "expectedUpdatedAt", "name", "slug", "status", "titleEs", "titleEn", "descriptionEs", "descriptionEn",
     "submitLabelEs", "submitLabelEn", "successMessageEs", "successMessageEn", "notificationEmails", "notificationSubject", "replyToFieldKey",
@@ -97,7 +97,7 @@ export async function saveDynamicForm(_state: AdminActionState, formData: FormDa
 }
 
 export async function archiveDynamicForm(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("forms.manage");
   const id = z.uuid().safeParse(formData.get("id"));
   if (!id.success) return;
   const supabase = await createClient();
@@ -109,7 +109,7 @@ export async function archiveDynamicForm(formData: FormData) {
 }
 
 export async function duplicateDynamicForm(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("forms.manage");
   const id = z.uuid().safeParse(formData.get("id"));
   if (!id.success) return;
   const supabase = await createClient();
@@ -153,7 +153,7 @@ export async function duplicateDynamicForm(formData: FormData) {
 }
 
 export async function updateDynamicSubmission(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("leads.manage");
   const parsed = z.object({ id: z.uuid(), status: z.enum(["new", "read", "archived", "spam"]), notes: z.string().max(10000) }).safeParse({
     id: formData.get("id"), status: formData.get("status"), notes: value(formData, "notes"),
   });
@@ -169,7 +169,7 @@ export async function updateDynamicSubmission(formData: FormData) {
 }
 
 export async function retryDynamicFormNotification(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("leads.manage");
   const id = z.uuid().safeParse(formData.get("submissionId"));
   if (!id.success) return;
   const supabase = await createClient();

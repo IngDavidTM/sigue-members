@@ -9,7 +9,7 @@ import styles from "../../content.module.css";
 
 export const metadata = { title: "Editar formulario" };
 export default async function EditDynamicFormPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string }> }) {
-  await requireAdmin(); const { id } = await params; const query = await searchParams;
+  await requireAdmin("forms.manage"); const { id } = await params; const query = await searchParams;
   const supabase = await createClient();
   const [form, fields] = await Promise.all([
     supabase.from("dynamic_forms").select("*").eq("id", id).maybeSingle(),

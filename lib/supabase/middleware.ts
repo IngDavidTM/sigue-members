@@ -16,7 +16,8 @@ export async function updateSession(request: NextRequest) {
             request.nextUrl.pathname.startsWith("/login") ||
             request.nextUrl.pathname.startsWith("/register") ||
             request.nextUrl.pathname.startsWith("/forgot-password") ||
-            request.nextUrl.pathname.startsWith("/auth")
+            request.nextUrl.pathname.startsWith("/auth") ||
+            request.nextUrl.pathname.startsWith("/invitacion")
         ) {
             return NextResponse.next({ request });
         }
@@ -69,7 +70,8 @@ export async function updateSession(request: NextRequest) {
         !request.nextUrl.pathname.startsWith("/login") &&
         !request.nextUrl.pathname.startsWith("/register") &&
         !request.nextUrl.pathname.startsWith("/forgot-password") &&
-        !request.nextUrl.pathname.startsWith("/auth")
+        !request.nextUrl.pathname.startsWith("/auth") &&
+        !request.nextUrl.pathname.startsWith("/invitacion")
     ) {
         // API callers get a 401 instead of an HTML redirect to the login page.
         if (request.nextUrl.pathname.startsWith("/api/")) {

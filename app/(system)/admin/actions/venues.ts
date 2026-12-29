@@ -11,7 +11,7 @@ export async function saveVenue(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("events.manage");
   const names = ["id", "name", "country", "addressLine1", "addressLine2", "city", "region", "postalCode", "mapUrl", "latitude", "longitude"];
   const parsed = venueFormSchema.safeParse(Object.fromEntries(names.map((name) => [name, formString(formData, name)])));
   if (!parsed.success) return { error: "No se guardó la sede.", fieldErrors: zodFieldErrors(parsed.error) };

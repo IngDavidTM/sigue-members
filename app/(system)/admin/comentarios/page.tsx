@@ -15,7 +15,7 @@ const labels: Record<CommentStatus, string> = {
 };
 
 export default async function AdminCommentsPage() {
-  await requireAdmin();
+  await requireAdmin("comments.moderate");
   const supabase = await createClient();
   const [commentsResult, translationsResult] = await Promise.all([
     supabase.from("blog_comments").select("*").order("created_at", { ascending: false }),

@@ -12,7 +12,7 @@ export async function saveSeries(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("content.manage");
   const names = ["id", "parentId", "code", "nameEs", "nameEn", "slugEs", "slugEn", "descriptionEs", "descriptionEn", "seoTitleEs", "seoTitleEn", "seoDescriptionEs", "seoDescriptionEn", "sortOrder"];
   const parsed = seriesFormSchema.safeParse(Object.fromEntries(names.map((name) => [name, formString(formData, name)])));
   if (!parsed.success) return { error: "No se guardó la serie.", fieldErrors: zodFieldErrors(parsed.error) };
@@ -109,7 +109,7 @@ export async function saveTag(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const names = ["id", "code", "nameEs", "nameEn", "slugEs", "slugEn"];
   const parsed = tagFormSchema.safeParse(Object.fromEntries(names.map((name) => [name, formString(formData, name)])));
   if (!parsed.success) return { error: "No se guardó la etiqueta.", fieldErrors: zodFieldErrors(parsed.error) };

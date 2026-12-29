@@ -9,7 +9,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Formularios" };
 
 export default async function AdminFormsPage() {
-  await requireAdmin();
+  await requireAdmin("forms.manage");
   const supabase = await createClient();
   const forms = await supabase.from("dynamic_forms").select("*").order("updated_at", { ascending: false });
   if (forms.error) throw new Error(forms.error.message);
