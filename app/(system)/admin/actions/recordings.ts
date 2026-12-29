@@ -25,7 +25,7 @@ export async function saveEventRecording(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("events.manage");
   const eventId = z.uuid().safeParse(formString(formData, "eventId"));
   if (!eventId.success) return { error: "Falta el evento. Recarga la página." };
 
@@ -77,7 +77,7 @@ export async function saveEventRecording(
 }
 
 export async function deleteEventRecording(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const eventId = z.uuid().safeParse(formData.get("eventId"));
   if (!eventId.success) return;
   const supabase = await createClient();

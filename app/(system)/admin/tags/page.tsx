@@ -8,7 +8,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Etiquetas" };
 
 export default async function AdminTagsPage() {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const supabase = await createClient();
   const [tagsResult, translationsResult] = await Promise.all([
     supabase.from("blog_tags").select("*").order("code"),

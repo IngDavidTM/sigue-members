@@ -16,7 +16,7 @@ function refresh(id: string) {
 }
 
 export async function reviewOrganization(_state: AdminActionState, formData: FormData): Promise<AdminActionState> {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const id = z.uuid().safeParse(formData.get("id"));
   const decision = formData.get("decision");
   const message = String(formData.get("message") ?? "").trim();
@@ -34,7 +34,7 @@ export async function reviewOrganization(_state: AdminActionState, formData: For
 }
 
 export async function addOrganizationNote(_state: AdminActionState, formData: FormData): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("members.manage");
   const id = z.uuid().safeParse(formData.get("id"));
   const body = String(formData.get("body") ?? "").trim();
   if (!id.success) return { error: "Falta la organización. Recarga la página." };
@@ -47,7 +47,7 @@ export async function addOrganizationNote(_state: AdminActionState, formData: Fo
 }
 
 export async function deleteOrganizationNote(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const id = z.uuid().safeParse(formData.get("id"));
   const organizationId = z.uuid().safeParse(formData.get("organizationId"));
   if (!id.success || !organizationId.success) return;

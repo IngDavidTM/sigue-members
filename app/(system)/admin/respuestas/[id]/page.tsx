@@ -14,7 +14,7 @@ import styles from "../../content.module.css";
 export const metadata = { title: "Detalle de respuesta" };
 
 export default async function SubmissionDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  await requireAdmin();
+  await requireAdmin("leads.manage");
   const { id } = await params;
   const supabase = await createClient();
 

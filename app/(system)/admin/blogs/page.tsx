@@ -9,7 +9,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Blogs" };
 
 export default async function AdminBlogsPage() {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const supabase = await createClient();
   const [postsResult, translationsResult] = await Promise.all([
     supabase.from("blog_posts").select("*").order("updated_at", { ascending: false }),

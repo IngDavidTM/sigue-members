@@ -5,18 +5,18 @@
  */
 export function safeNextPath(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 300) return null;
-  if (!/^\/dashboard(?:[/?#]|$)/.test(value)) return null;
+  if (!/^\/(?:dashboard|invitacion)(?:[/?#]|$)/.test(value)) return null;
   if (value.includes("//") || value.includes("\\") || /[\u0000-\u001f]/.test(value)) return null;
   return value;
 }
 
 /**
  * Valid destinations after an OAuth or email magic-link callback.
- * Restricts redirects to the member area, admin console, or password reset page.
+ * Restricts redirects to the member area, admin console, invitation acceptance, or password reset page.
  */
 export function safeAuthCallbackPath(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 300) return null;
-  if (!/^\/(?:dashboard|admin|reset-password)(?:[/?#]|$)/.test(value)) return null;
+  if (!/^\/(?:dashboard|admin|reset-password|invitacion)(?:[/?#]|$)/.test(value)) return null;
   if (value.includes("//") || value.includes("\\") || value.includes("://") || /[\u0000-\u001f]/.test(value)) return null;
   return value;
 }

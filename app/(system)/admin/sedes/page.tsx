@@ -8,7 +8,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Sedes" };
 
 export default async function AdminVenuesPage() {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const supabase = await createClient();
   const { data: venues, error } = await supabase.from("event_venues").select("*").order("name");
   if (error) throw new Error(error.message);

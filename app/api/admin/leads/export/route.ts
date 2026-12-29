@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { csvCell, extractLeadContact } from "@/lib/analytics/leads";
-import { getAuthenticatedProfile } from "@/lib/auth/authorization";
+import { getAuthenticatedProfile, profileHasPermission } from "@/lib/auth/authorization";
 import { createClient } from "@/lib/supabase/server";
 import type { DynamicFormSubmissionRow, DynamicFormSubmissionStatus } from "@/types/supabase";
 
@@ -10,8 +10,8 @@ const ALLOWED_STATUSES: DynamicFormSubmissionStatus[] = ["new", "read", "archive
 
 export async function GET(request: Request) {
   const profile = await getAuthenticatedProfile();
-  if (!profile || profile.role !== "admin") {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!profileHasPermission(profile, "leads.manage")) {
+    return NextResponse.json({ error: profile ? "Forbidden" : "Unauthorized" }, { status: profile ? 403 : 401 });
   }
 
   const url = new URL(request.url);

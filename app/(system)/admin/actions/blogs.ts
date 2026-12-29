@@ -52,7 +52,7 @@ export async function saveBlogPost(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("content.manage");
   const names = [
     "id", "status", "seriesId", "featuredImageUrl", "publishedAt", "publicationTimezone",
     "authorName", "titleEs", "titleEn", "slugEs", "slugEn", "excerptEs", "excerptEn",
@@ -163,7 +163,7 @@ export async function saveBlogPost(
 }
 
 export async function archiveBlogPost(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const parsed = z.uuid().safeParse(formData.get("id"));
   if (!parsed.success) return;
   const id = parsed.data;

@@ -2,13 +2,15 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { csvCell } from "@/lib/analytics/leads";
-import { getAuthenticatedProfile } from "@/lib/auth/authorization";
+import { getAuthenticatedProfile, profileHasPermission } from "@/lib/auth/authorization";
 import { createClient } from "@/lib/supabase/server";
 import type { DynamicFormSubmissionRow } from "@/types/supabase";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const profile = await getAuthenticatedProfile();
-  if (!profile || profile.role !== "admin") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!profileHasPermission(profile, "leads.manage")) {
+    return NextResponse.json({ error: profile ? "Forbidden" : "Unauthorized" }, { status: profile ? 403 : 401 });
+  }
   const { id } = await params;
   if (!z.uuid().safeParse(id).success) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const supabase = await createClient();

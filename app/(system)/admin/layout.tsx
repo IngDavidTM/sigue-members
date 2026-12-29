@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, LayoutDashboard, LogOut } from "lucide-react";
 
-import { requireAdmin } from "@/lib/auth/authorization";
+import { profileHasPermission, requireAdmin } from "@/lib/auth/authorization";
+import type { PermissionKey } from "@/lib/auth/permissions";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/services/auth/logout";
 
@@ -29,32 +30,55 @@ async function getPendingBadges() {
   };
 }
 
+type GatedNavItem = AdminNavItem & { permission?: PermissionKey; group: string };
+
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const [profile, badges] = await Promise.all([requireAdmin(), getPendingBadges()]);
   const displayName = profile.full_name?.trim() || profile.email || "Administrador";
+  const roleLabel = profile.rbacRole?.name ?? "Administrador";
 
-  const items: AdminNavItem[] = [
-    { href: "/admin", label: "Resumen", icon: "overview", exact: true, groupLabel: "Panel" },
-    { href: "/admin/analitica", label: "Analítica y Leads", icon: "analytics" },
+  const candidateItems: GatedNavItem[] = [
+    { href: "/admin", label: "Resumen", icon: "overview", exact: true, group: "Panel" },
+    { href: "/admin/analitica", label: "Analítica y Leads", icon: "analytics", permission: "analytics.view", group: "Panel" },
     {
       href: "/admin/miembros",
       label: "Miembros",
       icon: "members",
       excludePrefix: "/admin/miembros/analisis",
-      dividerBefore: true,
-      groupLabel: "Comunidad y Leads",
       badge: badges.submittedOrgs,
+      permission: "members.manage",
+      group: "Comunidad y Leads",
     },
-    { href: "/admin/miembros/analisis", label: "Análisis de red", icon: "network" },
-    { href: "/admin/respuestas", label: "Respuestas y Leads", icon: "leads", badge: badges.newLeads },
-    { href: "/admin/formularios", label: "Formularios", icon: "forms" },
-    { href: "/admin/blogs", label: "Blogs", icon: "blogs", dividerBefore: true, groupLabel: "Contenido" },
-    { href: "/admin/eventos", label: "Eventos", icon: "events" },
-    { href: "/admin/series", label: "Series", icon: "series" },
-    { href: "/admin/tags", label: "Etiquetas", icon: "tags" },
-    { href: "/admin/sedes", label: "Sedes", icon: "venues" },
-    { href: "/admin/comentarios", label: "Comentarios", icon: "comments", badge: badges.pendingComments },
+    { href: "/admin/miembros/analisis", label: "Análisis de red", icon: "network", permission: "members.manage", group: "Comunidad y Leads" },
+    { href: "/admin/respuestas", label: "Respuestas y Leads", icon: "leads", badge: badges.newLeads, permission: "leads.manage", group: "Comunidad y Leads" },
+    { href: "/admin/formularios", label: "Formularios", icon: "forms", permission: "forms.manage", group: "Comunidad y Leads" },
+    { href: "/admin/blogs", label: "Blogs", icon: "blogs", permission: "content.manage", group: "Contenido" },
+    { href: "/admin/eventos", label: "Eventos", icon: "events", permission: "events.manage", group: "Contenido" },
+    { href: "/admin/series", label: "Series", icon: "series", permission: "content.manage", group: "Contenido" },
+    { href: "/admin/tags", label: "Etiquetas", icon: "tags", permission: "content.manage", group: "Contenido" },
+    { href: "/admin/sedes", label: "Sedes", icon: "venues", permission: "events.manage", group: "Contenido" },
+    { href: "/admin/comentarios", label: "Comentarios", icon: "comments", badge: badges.pendingComments, permission: "comments.moderate", group: "Contenido" },
+    { href: "/admin/usuarios", label: "Usuarios y accesos", icon: "users", permission: "users.manage", group: "Accesos y Seguridad" },
+    { href: "/admin/roles", label: "Roles y permisos", icon: "roles", permission: "roles.manage", group: "Accesos y Seguridad" },
   ];
+
+  const items: AdminNavItem[] = [];
+  let lastGroup: string | null = null;
+  for (const entry of candidateItems) {
+    if (entry.permission && !profileHasPermission(profile, entry.permission)) continue;
+    const isNewGroup = entry.group !== lastGroup;
+    items.push({
+      href: entry.href,
+      label: entry.label,
+      icon: entry.icon,
+      exact: entry.exact,
+      excludePrefix: entry.excludePrefix,
+      badge: entry.badge,
+      groupLabel: isNewGroup ? entry.group : undefined,
+      dividerBefore: isNewGroup && lastGroup !== null,
+    });
+    lastGroup = entry.group;
+  }
 
   return (
     <div className={styles.shell}>
@@ -104,9 +128,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             </span>
             <span className={styles.userMeta}>
               <strong className={styles.userName}>{displayName}</strong>
-              {profile.full_name && profile.email ? (
-                <small className={styles.userEmail}>{profile.email}</small>
-              ) : null}
+              <small className={styles.userEmail}>
+                {roleLabel}{profile.email ? ` · ${profile.email}` : ""}
+              </small>
             </span>
           </div>
         </header>
