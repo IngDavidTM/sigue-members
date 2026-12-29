@@ -14,7 +14,9 @@ import {
   MapPin,
   MessageSquareText,
   Radar,
+  Shield,
   Tags,
+  Users,
 } from "lucide-react";
 
 import styles from "./admin.module.css";
@@ -31,7 +33,9 @@ export type AdminNavIcon =
   | "series"
   | "tags"
   | "venues"
-  | "comments";
+  | "comments"
+  | "users"
+  | "roles";
 
 export type AdminNavItem = {
   href: string;
@@ -57,6 +61,8 @@ const icons: Record<AdminNavIcon, typeof Gauge> = {
   tags: Tags,
   venues: MapPin,
   comments: MessageSquareText,
+  users: Users,
+  roles: Shield,
 };
 
 export function AdminNav({ items }: { items: AdminNavItem[] }) {

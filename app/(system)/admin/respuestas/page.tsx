@@ -33,7 +33,7 @@ export default async function AdminSubmissionsPage({
 }: {
   searchParams: Promise<{ form?: string; status?: string; page?: string }>;
 }) {
-  await requireAdmin();
+  await requireAdmin("leads.manage");
   const filters = await searchParams;
   const supabase = await createClient();
 

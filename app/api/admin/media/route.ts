@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { getAuthenticatedProfile } from "@/lib/auth/authorization";
+import { getAuthenticatedProfile, profileHasPermission } from "@/lib/auth/authorization";
 import { hasValidMediaSignature, isAllowedMediaFile, MAX_MEDIA_BYTES } from "@/lib/content/admin-validation";
 import { optimizeContentImage } from "@/lib/content/process-image";
 import { createClient } from "@/lib/supabase/server";
@@ -23,8 +23,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Origen no autorizado." }, { status: 403 });
   }
   const profile = await getAuthenticatedProfile();
-  if (!profile || profile.role !== "admin") {
-    return NextResponse.json({ error: "No tienes permiso para subir archivos." }, { status: 403 });
+  if (!profileHasPermission(profile, "content.manage") && !profileHasPermission(profile, "events.manage")) {
+    return NextResponse.json({ error: "No tienes permiso para subir archivos." }, { status: profile ? 403 : 401 });
   }
 
   let formData: FormData;

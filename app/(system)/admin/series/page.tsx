@@ -8,7 +8,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Series de blog" };
 
 export default async function AdminSeriesPage() {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const supabase = await createClient();
   const [seriesResult, translationsResult] = await Promise.all([
     supabase.from("blog_series").select("*").order("sort_order"),

@@ -43,7 +43,7 @@ export async function registerWithEmail(formData: FormData) {
         ...data,
         options: {
             emailRedirectTo: `${getURL()}/auth/callback`,
-            data: { first_name: firstName, last_name: lastName },
+            data: { first_name: firstName, last_name: lastName, full_name: `${firstName} ${lastName}` },
         },
     });
 

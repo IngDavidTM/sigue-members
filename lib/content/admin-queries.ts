@@ -5,7 +5,7 @@ import { isMissingRelation } from "@/lib/supabase/errors";
 import { createClient } from "@/lib/supabase/server";
 
 export async function getBlogTaxonomyOptions() {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const supabase = await createClient();
   const [seriesResult, seriesTranslationsResult, tagsResult, tagTranslationsResult] =
     await Promise.all([
@@ -40,7 +40,7 @@ export async function getBlogTaxonomyOptions() {
 }
 
 export async function getAdminBlogPost(id: string) {
-  await requireAdmin();
+  await requireAdmin("content.manage");
   const supabase = await createClient();
   const [postResult, translationsResult, tagsResult] = await Promise.all([
     supabase.from("blog_posts").select("*").eq("id", id).maybeSingle(),
@@ -58,7 +58,7 @@ export async function getAdminBlogPost(id: string) {
 }
 
 export async function getEventOptions() {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const supabase = await createClient();
   const { data, error } = await supabase.from("event_venues").select("*").order("name");
   if (error) throw new Error(error.message);
@@ -66,7 +66,7 @@ export async function getEventOptions() {
 }
 
 export async function getAdminEvent(id: string) {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const supabase = await createClient();
   const [eventResult, translationsResult, accessResult] = await Promise.all([
     supabase.from("events").select("*").eq("id", id).maybeSingle(),
@@ -89,7 +89,7 @@ export async function getAdminEvent(id: string) {
 }
 
 export async function getAdminEventRecording(eventId: string) {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const supabase = await createClient();
   const { data, error } = await supabase.from("event_recordings").select("*").eq("event_id", eventId).maybeSingle();
   if (isMissingRelation(error)) return { recording: null, available: false };
@@ -98,7 +98,7 @@ export async function getAdminEventRecording(eventId: string) {
 }
 
 export async function getAdminOrganizations() {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const supabase = await createClient();
   const [organizations, members] = await Promise.all([
     supabase.from("organizations").select("*").order("updated_at", { ascending: false }),
@@ -113,7 +113,7 @@ export async function getAdminOrganizations() {
 }
 
 export async function getAdminOrganization(id: string) {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const supabase = await createClient();
   const [organization, members, notes, invitations] = await Promise.all([
     supabase.from("organizations").select("*").eq("id", id).maybeSingle(),
@@ -138,7 +138,7 @@ export async function getAdminOrganization(id: string) {
 
 /** Projects, finances and assessments of one organization, for its admin page. Null while the tables are missing. */
 export async function getAdminOrganizationWork(id: string) {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const supabase = await createClient();
   const [projects, years, expenses, diagnostics] = await Promise.all([
     supabase.from("organization_projects").select("*").eq("organization_id", id).order("created_at", { ascending: false }),
@@ -153,7 +153,7 @@ export async function getAdminOrganizationWork(id: string) {
 
 /** Everything the aggregate view needs: organizations, their latest assessment and finance years. */
 export async function getAdminMembersAnalysis() {
-  await requireAdmin();
+  await requireAdmin("members.manage");
   const supabase = await createClient();
   const [organizations, diagnostics, years, projects] = await Promise.all([
     supabase.from("organizations").select("id,name,status,country,annual_budget_range,entity_type,causes"),

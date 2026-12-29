@@ -26,11 +26,45 @@ type TableDefinition<Row, Insert, Update = Partial<Insert>> = {
   Relationships: [];
 };
 
+export type RbacRoleCategory = 'admin' | 'staff' | 'member';
+export type UserInvitationDeliveryStatus = 'pending' | 'sent' | 'manual' | 'failed';
+
+export type RbacRoleRow = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  category: RbacRoleCategory;
+  permissions: string[];
+  is_system: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type UserInvitationRow = {
+  id: string;
+  email: string;
+  full_name: string | null;
+  rbac_role_id: string;
+  token_hash: string;
+  custom_message: string | null;
+  invited_by: string | null;
+  delivery_status: UserInvitationDeliveryStatus;
+  delivery_error: string | null;
+  expires_at: string;
+  accepted_at: string | null;
+  accepted_by: string | null;
+  revoked_at: string | null;
+  created_at: string;
+};
+
 export type ProfileRow = {
   id: string;
   email: string | null;
   full_name: string | null;
   role: AppRole;
+  rbac_role_id: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -523,8 +557,37 @@ export interface Database {
         email?: string | null;
         full_name?: string | null;
         role?: AppRole;
+        rbac_role_id?: string | null;
         created_at?: string;
         updated_at?: string;
+      }>;
+      rbac_roles: TableDefinition<RbacRoleRow, {
+        id?: string;
+        slug: string;
+        name: string;
+        description?: string;
+        category: RbacRoleCategory;
+        permissions?: string[];
+        is_system?: boolean;
+        created_by?: string | null;
+        created_at?: string;
+        updated_at?: string;
+      }>;
+      user_invitations: TableDefinition<UserInvitationRow, {
+        id?: string;
+        email: string;
+        full_name?: string | null;
+        rbac_role_id: string;
+        token_hash: string;
+        custom_message?: string | null;
+        invited_by?: string | null;
+        delivery_status?: UserInvitationDeliveryStatus;
+        delivery_error?: string | null;
+        expires_at?: string;
+        accepted_at?: string | null;
+        accepted_by?: string | null;
+        revoked_at?: string | null;
+        created_at?: string;
       }>;
       blog_series: TableDefinition<BlogSeriesRow, {
         id?: string;
@@ -810,6 +873,10 @@ export interface Database {
       };
       is_admin: {
         Args: Record<PropertyKey, never>;
+        Returns: boolean;
+      };
+      has_permission: {
+        Args: { p_permission: string };
         Returns: boolean;
       };
       submit_blog_comment: {

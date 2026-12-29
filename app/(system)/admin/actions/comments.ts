@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/auth/authorization";
 import { createClient } from "@/lib/supabase/server";
 
 export async function moderateComment(formData: FormData) {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("comments.moderate");
   const parsed = z
     .object({
       id: z.uuid(),

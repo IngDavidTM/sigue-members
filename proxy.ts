@@ -39,7 +39,7 @@ const migratedStaticPaths: Record<string, string> = {
     "/en/herramientas-y-guias": "/en/herramientas",
 };
 
-const applicationPrefixes = ["/api", "/auth", "/admin", "/dashboard", "/login", "/register", "/forgot-password", "/reset-password"];
+const applicationPrefixes = ["/api", "/auth", "/admin", "/dashboard", "/login", "/register", "/forgot-password", "/reset-password", "/invitacion"];
 
 function isApplicationPath(pathname: string) {
     return applicationPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

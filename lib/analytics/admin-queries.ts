@@ -45,7 +45,7 @@ export function parseAnalyticsWindow(raw?: string): AnalyticsWindow {
 }
 
 export async function getAdminAnalytics(days: AnalyticsWindow = 30): Promise<AdminDashboardSnapshot> {
-  await requireAdmin();
+  await requireAdmin("analytics.view");
   const supabase = await createClient();
 
   const now = new Date();

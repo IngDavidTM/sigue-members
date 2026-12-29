@@ -11,7 +11,7 @@ import styles from "../content.module.css";
 export const metadata = { title: "Eventos" };
 
 export default async function AdminEventsPage() {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const supabase = await createClient();
   const [eventsResult, translationsResult, recordingsResult] = await Promise.all([
     supabase.from("events").select("*").order("starts_at", { ascending: false }),

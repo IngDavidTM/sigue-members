@@ -51,7 +51,7 @@ export async function saveEvent(
   _previous: AdminActionState,
   formData: FormData,
 ): Promise<AdminActionState> {
-  const admin = await requireAdmin();
+  const admin = await requireAdmin("events.manage");
   const names = [
     "id", "status", "attendanceMode", "timezone", "startsAt", "endsAt", "registrationDeadline",
     "publishedAt", "existingPublishedAt", "venueId", "virtualUrl", "registrationUrl", "capacity",
@@ -173,7 +173,7 @@ export async function saveEvent(
 }
 
 export async function archiveEvent(formData: FormData) {
-  await requireAdmin();
+  await requireAdmin("events.manage");
   const parsed = z.uuid().safeParse(formData.get("id"));
   if (!parsed.success) return;
   const id = parsed.data;

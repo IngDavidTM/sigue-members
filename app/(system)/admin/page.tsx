@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { getAdminAnalytics } from "@/lib/analytics/admin-queries";
+import { profileHasPermission, requireAdmin } from "@/lib/auth/authorization";
 
 import styles from "./analitica/analytics.module.css";
 import { TrendChart } from "./analitica/TrendChart";
@@ -23,13 +24,93 @@ export const metadata = { title: "Resumen" };
 const nf = new Intl.NumberFormat("es-EC");
 const df = new Intl.DateTimeFormat("es-EC", { dateStyle: "medium" });
 
-export default async function AdminPage() {
+export default async function AdminPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const [profile, query] = await Promise.all([requireAdmin(), searchParams]);
+  const permissionDenied = query.error === "permission-denied";
+
+  if (!profileHasPermission(profile, "analytics.view")) {
+    const quickModules = [
+      { perm: "content.manage" as const, href: "/admin/blogs", label: "Blogs y publicaciones" },
+      { perm: "events.manage" as const, href: "/admin/eventos", label: "Eventos y sedes" },
+      { perm: "comments.moderate" as const, href: "/admin/comentarios", label: "Moderar comentarios" },
+      { perm: "members.manage" as const, href: "/admin/miembros", label: "Organizaciones miembro" },
+      { perm: "leads.manage" as const, href: "/admin/respuestas", label: "Respuestas y leads" },
+      { perm: "forms.manage" as const, href: "/admin/formularios", label: "Formularios" },
+      { perm: "users.manage" as const, href: "/admin/usuarios", label: "Usuarios y accesos" },
+      { perm: "roles.manage" as const, href: "/admin/roles", label: "Roles y permisos" },
+    ].filter((m) => profileHasPermission(profile, m.perm));
+
+    return (
+      <div className={styles.page}>
+        <header className={styles.header}>
+          <div className={styles.headerText}>
+            <p className={styles.eyebrow}>
+              Consola SIGUE Network · {profile.rbacRole?.name ?? "Staff"}
+            </p>
+            <h1>Bienvenido, {profile.full_name?.trim() || profile.email}</h1>
+            <p>
+              Usa el menú lateral o los accesos directos para trabajar en los módulos asignados a tu rol.
+            </p>
+          </div>
+        </header>
+
+        {permissionDenied ? (
+          <div
+            role="alert"
+            style={{
+              padding: "14px 18px",
+              borderRadius: "12px",
+              border: "1px solid #f7bdd0",
+              background: "#ffe5f2",
+              color: "#a90035",
+              fontWeight: 700,
+              marginBottom: "20px",
+            }}
+          >
+            Tu rol actual no tiene permiso para acceder a esa sección. Si necesitas acceso adicional, solicítalo al administrador.
+          </div>
+        ) : null}
+
+        <section className={styles.bento} aria-label="Módulos habilitados">
+          {quickModules.map((mod) => (
+            <article key={mod.href} className={`${styles.tile} ${styles.span3}`}>
+              <Link className={styles.outlineBtn} href={mod.href}>
+                {mod.label}
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+          ))}
+        </section>
+      </div>
+    );
+  }
+
   const { summary, totals } = await getAdminAnalytics(30);
   const last14Days = summary.dailySeries.slice(-14);
   const maxPublicViews = Math.max(1, summary.topPublicPages[0]?.views ?? 1);
 
   return (
     <div className={styles.page}>
+      {permissionDenied ? (
+        <div
+          role="alert"
+          style={{
+            padding: "14px 18px",
+            borderRadius: "12px",
+            border: "1px solid #f7bdd0",
+            background: "#ffe5f2",
+            color: "#a90035",
+            fontWeight: 700,
+            marginBottom: "18px",
+          }}
+        >
+          Tu rol actual no tiene permiso para acceder a esa sección.
+        </div>
+      ) : null}
       <header className={styles.header}>
         <div className={styles.headerText}>
           <p className={styles.eyebrow}>Panel ejecutivo · SIGUE Network</p>
@@ -44,10 +125,12 @@ export default async function AdminPage() {
             <BarChart3 size={16} aria-hidden="true" />
             Ver analítica completa
           </Link>
-          <a className={styles.outlineBtn} href="/api/admin/leads/export" download>
-            <Download size={16} aria-hidden="true" />
-            Exportar leads (CSV)
-          </a>
+          {profileHasPermission(profile, "leads.manage") ? (
+            <a className={styles.outlineBtn} href="/api/admin/leads/export" download>
+              <Download size={16} aria-hidden="true" />
+              Exportar leads (CSV)
+            </a>
+          ) : null}
         </div>
       </header>
 
