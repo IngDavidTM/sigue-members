@@ -373,7 +373,7 @@
 .eyebrow {
   margin: 0 0 1.7rem;
   color: var(--cumbre-pink);
-  font-family: var(--font-roboto), 'Roboto', sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: clamp(0.92rem, 1.4vw, 1.12rem);
   font-weight: 900;
   letter-spacing: 0.32em;
@@ -452,7 +452,7 @@
 .memberSection h2,
 .locationSection h2 {
   margin: 0;
-  font-family: var(--font-roboto), 'Roboto', sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(2.35rem, 4.7vw, 4.4rem);
   font-weight: 900;
   letter-spacing: -0.04em;

@@ -209,7 +209,7 @@
 
 .impactCopy h2 strong {
   color: #ef8cb1;
-  font-family: var(--font-roboto), Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(2.5rem, 4.4vw, 4rem);
   font-weight: 900;
   line-height: 1.02;
@@ -507,7 +507,7 @@
 .testimonials { display: grid; max-width: 1210px; grid-template-columns: 1fr 1fr; gap: 3.5rem; margin: 6rem auto 0; padding-inline: 2rem; }
 .testimonials blockquote { position: relative; min-height: 315px; border-radius: 1.4rem; background: var(--lavender-card); padding: 5.2rem 4rem 2rem; color: #111; font-family: Georgia, 'Times New Roman', serif; font-size: 1.15rem; font-style: italic; }
 .quoteMark { position: absolute; top: 1.1rem; left: 3.5rem; color: #c9baff; font-size: 8rem; font-style: normal; line-height: 1; }
-.testimonials footer { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; font-family: var(--font-heebo), Arial, sans-serif; font-style: normal; }
+.testimonials footer { display: flex; align-items: center; gap: 1rem; margin-top: 1.5rem; font-family: var(--sigue-font-sans); font-style: normal; }
 .testimonials footer > b { display: grid; width: 58px; aspect-ratio: 1; place-items: center; background: var(--pink); color: #fff; font-size: 1.8rem; }
 .testimonials footer span { display: flex; flex-direction: column; font-weight: 800; }
 .testimonials footer strong { color: var(--purple); }

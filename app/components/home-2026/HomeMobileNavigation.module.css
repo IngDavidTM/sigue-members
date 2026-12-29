@@ -1,7 +1,7 @@
 .mobileMenu {
   display: none;
   margin-left: auto;
-  font-family: var(--font-heebo), Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .menuCloseIcon {

@@ -6,7 +6,7 @@ import { routing } from '@/i18n/routing';
 import Header from '@/app/components/layout/header';
 import Footer from '@/app/components/layout/footer';
 import { PageViewTracker } from '@/app/components/analytics/PageViewTracker';
-import { heebo, roboto } from '@/lib/fonts';
+import { heebo } from '@/lib/fonts';
 import { openGraphDefaults } from '@/lib/seo';
 import { siteMetadata } from '@/lib/site-metadata';
 import '../globals.css';
@@ -51,7 +51,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${heebo.variable} ${roboto.variable}`}>
+    <html lang={locale} className={heebo.variable}>
       <body>
         <div className="min-h-screen flex flex-col antialiased font-sans">
           <NextIntlClientProvider messages={messages}>

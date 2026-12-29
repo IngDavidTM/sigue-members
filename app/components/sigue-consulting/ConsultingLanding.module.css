@@ -1039,19 +1039,19 @@
 
 /* Refined from the live SIGUE Consulting composition (desktop and mobile). */
 .page {
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 .page :is(h1, h2, h3) {
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
 }
 
 .button {
   min-height: 44px;
   border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  border-radius: var(--sigue-radius-control);
+  box-shadow: var(--sigue-shadow-cta);
+  font-family: var(--sigue-font-sans);
 }
 
 .hero {
@@ -1075,7 +1075,7 @@
   align-self: flex-start;
   padding: 12px 8px;
   background: #5638e8;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: 14px;
   font-weight: 800;
   line-height: .95;
@@ -1096,11 +1096,11 @@
 .hero h1 {
   max-width: 570px;
   margin-bottom: 14px;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(30px, 2.8vw, 40px);
-  font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
 }
 
 .heroPanel .button {
@@ -1120,7 +1120,7 @@
 
 .introLead h2 {
   padding: clamp(42px, 4.4vw, 64px);
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(32px, 2.85vw, 42px);
   font-weight: 300;
   letter-spacing: 0;
@@ -1137,7 +1137,7 @@
 
 .introBody > p {
   padding: clamp(35px, 3.6vw, 52px);
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: clamp(19px, 1.55vw, 23px);
   font-weight: 400;
   line-height: 1.8;
@@ -1165,7 +1165,7 @@
 
 .benefits h3 {
   margin-bottom: 12px;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: 19px;
   font-weight: 700;
 }
@@ -1200,7 +1200,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 32px 50px;
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(30px, 2.8vw, 40px);
   font-weight: 300;
   letter-spacing: 0;
@@ -1208,7 +1208,7 @@
 }
 
 .audienceHero h2 strong {
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(52px, 4.75vw, 70px);
   font-weight: 800;
   line-height: .94;
@@ -1233,7 +1233,7 @@
   padding: 28px clamp(42px, 8vw, 150px) 28px 28px;
   background: #e2e4ff;
   color: var(--consulting-purple);
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: clamp(19px, 1.65vw, 24px);
   font-weight: 400;
   line-height: 1.33;
@@ -1263,7 +1263,7 @@
   padding: 22px 24px;
   background: #fff;
   color: var(--consulting-purple);
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: 17px;
   line-height: 1.36;
   text-align: center;
@@ -1275,7 +1275,7 @@
   padding: 10px 24px;
   background: #e2e4ff;
   color: #6817b7;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(24px, 2.1vw, 31px);
   font-weight: 800;
   line-height: 1.08;
@@ -1299,7 +1299,7 @@
 .profiles h3 {
   min-height: auto;
   margin-bottom: 8px;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: 21px;
   font-weight: 800;
   line-height: 1.12;
@@ -1307,7 +1307,7 @@
 
 .profiles p {
   margin-bottom: 0;
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: 18px;
   line-height: 1.25;
 }
@@ -1345,7 +1345,7 @@
 .serviceIntro h2 {
   margin-bottom: 38px;
   color: #111;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(32px, 2.7vw, 39px);
   font-weight: 800;
   letter-spacing: -.03em;
@@ -1355,7 +1355,7 @@
 .serviceIntro h3 {
   margin-bottom: 8px;
   color: #171717;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: clamp(20px, 1.6vw, 24px);
   font-weight: 800;
   line-height: 1.3;
@@ -1363,7 +1363,7 @@
 
 .serviceIntro p {
   color: #171717;
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: 18px;
   line-height: 1.32;
 }
@@ -1376,17 +1376,17 @@
 
 .accordions summary {
   padding: 15px 48px 15px 16px;
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-display);
   font-size: 20px;
 }
 
 .accordions details p {
-  font-family: var(--font-roboto), Roboto, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
   font-size: 17px;
 }
 
 .serviceClosing {
-  font-family: var(--font-heebo), Heebo, Arial, sans-serif;
+  font-family: var(--sigue-font-sans);
 }
 
 @media (max-width: 900px) {
