@@ -59,7 +59,7 @@ export default async function AdminAnalyticsPage({
 }) {
   const params = await searchParams;
   const days = parseAnalyticsWindow(params.days);
-  const { analyticsAvailable, truncatedViews, summary, totals } = await getAdminAnalytics(days);
+  const { analyticsAvailable, trackingConfigured, truncatedViews, summary, totals } = await getAdminAnalytics(days);
 
   const avgPagesPerVisitor =
     summary.uniqueVisitors > 0
@@ -107,6 +107,17 @@ export default async function AdminAnalyticsPage({
           </Link>
         </div>
       </header>
+
+      {!trackingConfigured ? (
+        <div className={styles.notice} role="status">
+          <Info size={18} aria-hidden="true" />
+          <div>
+            <strong>Variable <code>SUPABASE_SERVICE_ROLE_KEY</code> no configurada en este servidor.</strong>{" "}
+            El registro de nuevas visitas (<code>/api/public/track</code>) requiere esta clave en las
+            variables de entorno de producción para guardar métricas en <code>site_page_views</code>.
+          </div>
+        </div>
+      ) : null}
 
       {!analyticsAvailable ? (
         <div className={styles.notice} role="status">

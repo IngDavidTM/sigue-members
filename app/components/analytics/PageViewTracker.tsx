@@ -30,10 +30,11 @@ export function PageViewTracker() {
     });
 
     try {
-      if (navigator.sendBeacon) {
-        const blob = new Blob([body], { type: "application/json" });
-        navigator.sendBeacon("/api/public/track", blob);
-      } else {
+      const blob = new Blob([body], { type: "application/json" });
+      const sent = typeof navigator.sendBeacon === "function"
+        ? navigator.sendBeacon("/api/public/track", blob)
+        : false;
+      if (!sent) {
         void fetch("/api/public/track", {
           method: "POST",
           headers: { "content-type": "application/json" },
