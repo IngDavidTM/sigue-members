@@ -108,8 +108,11 @@ export async function POST(request: Request) {
   }
 
   const requestHost = request.headers.get("host");
-  const rawCountry = request.headers.get("x-vercel-ip-country")?.trim().toUpperCase() ?? null;
-  const country = rawCountry && /^[A-Z]{2}$/.test(rawCountry) ? rawCountry : null;
+  const rawCountry =
+    (request.headers.get("x-vercel-ip-country") ?? request.headers.get("cf-ipcountry"))
+      ?.trim()
+      .toUpperCase() ?? null;
+  const country = rawCountry && /^[A-Z]{2}$/.test(rawCountry) && rawCountry !== "XX" ? rawCountry : null;
 
   try {
     const supabase = createAdminClient();

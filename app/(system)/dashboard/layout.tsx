@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, LogOut } from "lucide-react";
 
-import { PageViewTracker } from "@/app/components/analytics/PageViewTracker";
 import { requireUser } from "@/lib/auth/authorization";
 import { memberCopy } from "@/lib/members/copy";
 import { organizationCopy } from "@/lib/members/organization-copy";
@@ -45,7 +44,6 @@ export default async function MemberLayout({ children }: { children: React.React
       <a href="#member-content" className={styles.skipLink}>
         {locale === "en" ? "Skip to main content" : "Saltar al contenido principal"}
       </a>
-      <PageViewTracker />
       <aside className={styles.sidebar}>
         <Link href="/dashboard" className={styles.brand} aria-label={`SIGUE ${copy.areaName}`}>
           <span className={styles.brandLogoTile}>
