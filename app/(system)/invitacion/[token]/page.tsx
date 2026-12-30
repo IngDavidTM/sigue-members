@@ -22,62 +22,70 @@ async function loadInvitationDetails(token: string) {
     return { error: "El enlace de invitación no tiene un formato válido." } as const;
   }
 
-  const adminClient = createAdminClient();
-  const tokenHash = hashInvitationToken(token);
-  const { data: invitation } = await adminClient
-    .from("user_invitations")
-    .select("id,email,full_name,rbac_role_id,custom_message,invited_by,expires_at,accepted_at,revoked_at")
-    .eq("token_hash", tokenHash)
-    .maybeSingle();
-
-  if (!invitation) {
-    return { error: "Esta invitación no existe o fue reemplazada por una nueva." } as const;
-  }
-  if (invitation.revoked_at) {
-    return { error: "Esta invitación fue revocada por el administrador." } as const;
-  }
-  if (invitation.accepted_at) {
-    return { error: "Esta invitación ya fue aceptada. Puedes iniciar sesión normalmente." } as const;
-  }
-  if (new Date(invitation.expires_at).getTime() <= Date.now()) {
-    return { error: "Esta invitación expiró. Pide al administrador que envíe una nueva." } as const;
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    return { error: "El servicio de invitaciones no está disponible en este momento." } as const;
   }
 
-  const [roleRes, inviterRes] = await Promise.all([
-    adminClient
-      .from("rbac_roles")
-      .select("name,description,category")
-      .eq("id", invitation.rbac_role_id)
-      .maybeSingle(),
-    invitation.invited_by
-      ? adminClient
-          .from("profiles")
-          .select("full_name,email")
-          .eq("id", invitation.invited_by)
-          .maybeSingle()
-      : Promise.resolve({ data: null }),
-  ]);
+  try {
+    const adminClient = createAdminClient();
+    const tokenHash = hashInvitationToken(token);
+    const { data: invitation } = await adminClient
+      .from("user_invitations")
+      .select("id,email,full_name,rbac_role_id,custom_message,invited_by,expires_at,accepted_at,revoked_at")
+      .eq("token_hash", tokenHash)
+      .maybeSingle();
 
-  if (!roleRes.data) {
-    return { error: "El rol asociado a esta invitación ya no está disponible." } as const;
+    if (!invitation) {
+      return { error: "Esta invitación no existe o fue reemplazada por una nueva." } as const;
+    }
+    if (invitation.revoked_at) {
+      return { error: "Esta invitación fue revocada por el administrador." } as const;
+    }
+    if (invitation.accepted_at) {
+      return { error: "Esta invitación ya fue aceptada. Puedes iniciar sesión normalmente." } as const;
+    }
+    if (new Date(invitation.expires_at).getTime() <= Date.now()) {
+      return { error: "Esta invitación expiró. Pide al administrador que envíe una nueva." } as const;
+    }
+
+    const [roleRes, inviterRes] = await Promise.all([
+      adminClient
+        .from("rbac_roles")
+        .select("name,description,category")
+        .eq("id", invitation.rbac_role_id)
+        .maybeSingle(),
+      invitation.invited_by
+        ? adminClient
+            .from("profiles")
+            .select("full_name,email")
+            .eq("id", invitation.invited_by)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+    ]);
+
+    if (!roleRes.data) {
+      return { error: "El rol asociado a esta invitación ya no está disponible." } as const;
+    }
+
+    const meta = ROLE_CATEGORY_META[roleRes.data.category];
+    return {
+      invitation: {
+        email: invitation.email,
+        fullName: invitation.full_name ?? "",
+        roleName: roleRes.data.name,
+        roleDescription: roleRes.data.description,
+        categoryLabel: meta.label,
+        invitationNoun: meta.invitationNoun,
+        customMessage: invitation.custom_message,
+        inviterName:
+          inviterRes.data?.full_name?.trim() ||
+          inviterRes.data?.email ||
+          "Equipo SIGUE Network",
+      },
+    } as const;
+  } catch {
+    return { error: "No pudimos validar tu invitación en este momento. Intenta de nuevo." } as const;
   }
-
-  const meta = ROLE_CATEGORY_META[roleRes.data.category];
-  return {
-    invitation: {
-      email: invitation.email,
-      fullName: invitation.full_name ?? "",
-      roleName: roleRes.data.name,
-      roleDescription: roleRes.data.description,
-      categoryLabel: meta.label,
-      invitationNoun: meta.invitationNoun,
-      customMessage: invitation.custom_message,
-      inviterName:
-        inviterRes.data?.full_name?.trim() ||
-        inviterRes.data?.email ||
-        "Equipo SIGUE Network",
-    },
-  } as const;
 }
 
 export default async function AcceptInvitationPage({
@@ -90,10 +98,18 @@ export default async function AcceptInvitationPage({
   const errorMessage = "error" in loaded ? loaded.error : null;
   const invitationData = "invitation" in loaded ? loaded.invitation : null;
 
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let signedInEmail: string | null = null;
+  if (invitationData && process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    try {
+      const supabase = await createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      signedInEmail = user?.email ?? null;
+    } catch {
+      signedInEmail = null;
+    }
+  }
 
   return (
     <AuthShell
@@ -176,7 +192,7 @@ export default async function AcceptInvitationPage({
             token={token}
             invitedEmail={invitationData.email}
             defaultFullName={invitationData.fullName}
-            signedInEmail={user?.email ?? null}
+            signedInEmail={signedInEmail}
             roleName={invitationData.roleName}
             categoryLabel={invitationData.categoryLabel}
           />

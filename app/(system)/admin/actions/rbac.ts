@@ -294,7 +294,7 @@ export async function inviteUserAction(
   await supabase
     .from("user_invitations")
     .update({ revoked_at: new Date().toISOString() })
-    .ilike("email", email)
+    .eq("email", email)
     .is("accepted_at", null)
     .is("revoked_at", null);
 
