@@ -16,6 +16,7 @@ export type AnalyticsWindow = 7 | 30 | 90;
 
 export type AdminDashboardSnapshot = {
   analyticsAvailable: boolean;
+  trackingConfigured: boolean;
   truncatedViews: boolean;
   summary: AnalyticsSummary;
   totals: {
@@ -180,6 +181,7 @@ export async function getAdminAnalytics(days: AnalyticsWindow = 30): Promise<Adm
 
   return {
     analyticsAvailable,
+    trackingConfigured: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY),
     truncatedViews,
     summary,
     totals: {
